@@ -1,7 +1,21 @@
 {
   "permissions": {
     "allow": [
-      "Bash(npx --yes create-next-app@latest . --ts --tailwind --eslint --app --no-src-dir --import-alias \"@/*\" --use-npm --yes)"
+      "Bash(npx --yes create-next-app@latest . --ts --tailwind --eslint --app --no-src-dir --import-alias \"@/*\" --use-npm --yes)",
+      "Bash(curl -s https://foodbyte.ng/ -o /private/tmp/claude-501/-Users-macbookpro-StudioProjects-foodbyte-web/e15a80fc-0c2f-4aa4-9cc0-e53e3a1bcc45/scratchpad/live-site.html)",
+      "Bash(curl -s -o logo.png \"https://foodbyte.ng/assets/logo-D_3MjEsd.png\")",
+      "Bash(curl -s -o logo-white.png \"https://foodbyte.ng/assets/logo-white-BtzoIrvY.png\")",
+      "Bash(curl -s -o mockup-1.png \"https://foodbyte.ng/assets/mockup-1-8udx1yWp.png\")",
+      "Bash(curl -s -o mockup-2.png \"https://foodbyte.ng/assets/mockup-2-Ccp9fNug.png\")",
+      "Bash(curl -s -o mockup-3.png \"https://foodbyte.ng/assets/mockup-3-CwTceG8z.png\")",
+      "Bash(python3 -c ' *)",
+      "Bash(node -e ' *)",
+      "Bash('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless --disable-gpu --screenshot=/private/tmp/claude-501/-Users-macbookpro-StudioProjects-foodbyte-web/e15a80fc-0c2f-4aa4-9cc0-e53e3a1bcc45/scratchpad/desktop.png --window-size=1440,3200 --hide-scrollbars http://localhost:3457/)",
+      "Bash('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless --disable-gpu --screenshot=/private/tmp/claude-501/-Users-macbookpro-StudioProjects-foodbyte-web/e15a80fc-0c2f-4aa4-9cc0-e53e3a1bcc45/scratchpad/mobile.png --window-size=390,3400 --hide-scrollbars http://localhost:3457/)",
+      "Bash('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless --disable-gpu --screenshot=/private/tmp/claude-501/-Users-macbookpro-StudioProjects-foodbyte-web/e15a80fc-0c2f-4aa4-9cc0-e53e3a1bcc45/scratchpad/desktop-bottom.png --window-size=1440,4400 --hide-scrollbars http://localhost:3457/)",
+      "Bash('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless --disable-gpu --screenshot=/private/tmp/claude-501/-Users-macbookpro-StudioProjects-foodbyte-web/e15a80fc-0c2f-4aa4-9cc0-e53e3a1bcc45/scratchpad/mobile2.png --window-size=780,6800 --force-device-scale-factor=2 --hide-scrollbars http://localhost:3457/)",
+      "Bash(pkill -f \"next start\")",
+      "Bash(pkill -f \"next-server\")"
     ]
   }
 }
