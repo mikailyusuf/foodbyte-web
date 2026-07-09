@@ -51,6 +51,14 @@ export default function Footer() {
               {site.email}
             </a>
           </p>
+          <p className="mt-2">
+            <a
+              href={`tel:+${site.whatsappNumber}`}
+              className="font-bold text-white/80 transition-colors hover:text-brand"
+            >
+              {site.phoneDisplay}
+            </a>
+          </p>
           <ul className="mt-4 flex gap-5">
             {socials.map((s) => (
               <li key={s.name}>

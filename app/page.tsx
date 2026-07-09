@@ -16,6 +16,7 @@ const organizationLd = {
   url: site.url,
   logo: `${site.url}/logo.png`,
   email: site.email,
+  telephone: `+${site.whatsappNumber}`,
   description: site.description,
   address: {
     "@type": "PostalAddress",
@@ -35,6 +36,7 @@ const localBusinessLd = {
   image: `${site.url}/logo.png`,
   url: site.url,
   email: site.email,
+  telephone: `+${site.whatsappNumber}`,
   description: site.description,
   address: {
     "@type": "PostalAddress",

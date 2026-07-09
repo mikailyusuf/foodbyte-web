@@ -26,9 +26,7 @@ npm run lint
 
 ## Before launch — fill these in (`lib/site.ts`)
 
-1. `whatsappNumber` — currently a placeholder (`2340000000000`). Use the real
-   WhatsApp business number in international format without `+`.
-2. `socials` — Twitter/Instagram/Facebook URLs are `#` placeholders.
+1. `socials` — Twitter/Instagram/Facebook URLs are `#` placeholders.
 
 ## Deploy
 

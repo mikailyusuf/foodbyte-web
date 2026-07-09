@@ -3,9 +3,8 @@ export const site = {
   legalName: "Foodbyte",
   url: "https://foodbyte.ng",
   email: "info@foodbyte.ng",
-  // TODO: replace with the real WhatsApp business number in international
-  // format without "+" or spaces, e.g. "2348012345678"
-  whatsappNumber: "2340000000000",
+  whatsappNumber: "2349133389120",
+  phoneDisplay: "0913 338 9120",
   tagline: "Food & anything else, delivered fast in Maiduguri",
   description:
     "Foodbyte is a logistics and technology-driven company providing on-demand and scheduled delivery in Maiduguri, Nigeria. Order food from local vendors, send packages across the city, and get reliable last-mile delivery for your business.",
