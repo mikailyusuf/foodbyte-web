@@ -9,6 +9,7 @@ const links = [
   { href: "#how-it-works", label: "How it works" },
   { href: "#partner", label: "Partner" },
   { href: "#faq", label: "FAQ" },
+  { href: "/about", label: "About" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -30,15 +31,25 @@ export default function Header() {
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="text-sm font-bold text-ink/70 transition-colors hover:text-brand-dark"
-            >
-              {l.label}
-            </a>
-          ))}
+          {links.map((l) =>
+            l.href.startsWith("/") ? (
+              <Link
+                key={l.href}
+                href={l.href}
+                className="text-sm font-bold text-ink/70 transition-colors hover:text-brand-dark"
+              >
+                {l.label}
+              </Link>
+            ) : (
+              <a
+                key={l.href}
+                href={l.href}
+                className="text-sm font-bold text-ink/70 transition-colors hover:text-brand-dark"
+              >
+                {l.label}
+              </a>
+            )
+          )}
         </nav>
 
         <div className="flex items-center gap-3">
@@ -68,16 +79,27 @@ export default function Header() {
 
       {open && (
         <nav aria-label="Mobile" className="border-t border-ink/5 bg-cream px-4 pb-6 pt-2 md:hidden">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              onClick={() => setOpen(false)}
-              className="block py-3 text-base font-bold text-ink/80"
-            >
-              {l.label}
-            </a>
-          ))}
+          {links.map((l) =>
+            l.href.startsWith("/") ? (
+              <Link
+                key={l.href}
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className="block py-3 text-base font-bold text-ink/80"
+              >
+                {l.label}
+              </Link>
+            ) : (
+              <a
+                key={l.href}
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className="block py-3 text-base font-bold text-ink/80"
+              >
+                {l.label}
+              </a>
+            )
+          )}
           <a
             href="#download"
             onClick={() => setOpen(false)}
