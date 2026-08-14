@@ -41,26 +41,27 @@ const services = [
 
 export default function Services() {
   return (
-    <section id="services" className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-      <p className="text-sm font-extrabold uppercase tracking-widest text-brand-deep">
-        What we do
-      </p>
-      <h2 className="mt-2 max-w-2xl text-3xl font-black tracking-tight sm:text-4xl">
-        One app for food, packages and business deliveries
-      </h2>
-      <div className="mt-10 grid gap-6 md:grid-cols-3">
+    <section id="services" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
+      <div className="grid gap-5 lg:grid-cols-[.55fr_1fr] lg:items-end">
+        <p className="text-sm font-black uppercase tracking-[0.18em] text-brand-deep">Built for every delivery</p>
+        <h2 className="display-type max-w-4xl text-4xl font-black leading-[1.02] sm:text-6xl">
+          Whatever you need moved, we&apos;re already on it.
+        </h2>
+      </div>
+      <div className="mt-10 grid gap-4 sm:mt-14 sm:grid-cols-2 lg:grid-cols-3">
         {services.map((s) => (
           <article
             key={s.title}
-            className="rounded-3xl bg-white p-8 shadow-sm ring-1 ring-ink/5 transition-shadow hover:shadow-md"
+            className="group flex min-h-80 flex-col rounded-[2rem] border border-ink/8 bg-white p-7 transition duration-500 hover:-translate-y-2 hover:rotate-[-.35deg] hover:shadow-xl sm:p-9"
           >
-            <div className="mb-5 inline-flex rounded-2xl bg-brand/15 p-3 text-brand-deep">
+            <div className="mb-auto inline-flex w-fit rounded-2xl bg-brand/15 p-3 text-brand-deep transition-colors group-hover:bg-brand group-hover:text-ink">
               {s.icon}
             </div>
-            <h3 className="text-xl font-extrabold">{s.title}</h3>
-            <p className="mt-3 font-medium leading-relaxed text-ink/70">
+            <h3 className="mt-12 text-2xl font-black">{s.title}</h3>
+            <p className="mt-3 font-semibold leading-relaxed text-ink/58">
               {s.description}
             </p>
+            <a href="#download" className="mt-6 inline-flex items-center gap-2 text-sm font-black text-brand-deep">Get started <span aria-hidden="true">↗</span></a>
           </article>
         ))}
       </div>

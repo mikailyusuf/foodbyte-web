@@ -31,21 +31,22 @@ function WhatsAppIcon() {
 
 export default function Partner() {
   return (
-    <section id="partner" className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-      <p className="text-sm font-extrabold uppercase tracking-widest text-brand-deep">
-        Partner with us
-      </p>
-      <h2 className="mt-2 max-w-2xl text-3xl font-black tracking-tight sm:text-4xl">
-        Grow with Foodbyte
-      </h2>
-      <div className="mt-10 grid gap-6 md:grid-cols-2">
+    <section id="partner" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
+      <div className="grid gap-5 lg:grid-cols-2 lg:items-end">
+        <div>
+          <p className="text-sm font-black uppercase tracking-[0.18em] text-brand-deep">Partner with us</p>
+          <h2 className="display-type mt-4 max-w-2xl text-4xl font-black leading-tight sm:text-6xl">Move your hustle forward.</h2>
+        </div>
+        <p className="max-w-xl text-lg font-semibold leading-relaxed text-ink/55 lg:justify-self-end">Whether you sell great food or know every street in Maiduguri, there&apos;s a place for you in the Foodbyte network.</p>
+      </div>
+      <div className="mt-14 grid gap-5 md:grid-cols-2">
         {partners.map((p) => (
           <article
             key={p.title}
-            className="flex flex-col rounded-3xl bg-white p-8 shadow-sm ring-1 ring-ink/5"
+            className="flex flex-col rounded-[2rem] bg-white p-8 ring-1 ring-ink/8 sm:p-10"
           >
-            <h3 className="text-2xl font-extrabold">{p.title}</h3>
-            <p className="mt-3 font-medium leading-relaxed text-ink/70">
+            <h3 className="text-3xl font-black">{p.title}</h3>
+            <p className="mt-4 font-semibold leading-relaxed text-ink/60">
               {p.description}
             </p>
             <ul className="mt-4 space-y-2 text-sm font-bold text-ink/60">
@@ -59,7 +60,7 @@ export default function Partner() {
             <div className="mt-6 flex flex-wrap gap-3 pt-2">
               <a
                 href={mailtoLink(p.mailSubject)}
-                className="rounded-full bg-brand px-6 py-3 text-sm font-extrabold text-white transition-colors hover:bg-brand-dark"
+                className="rounded-full bg-ink px-6 py-3 text-sm font-extrabold text-white transition-colors hover:bg-black"
               >
                 Email us
               </a>

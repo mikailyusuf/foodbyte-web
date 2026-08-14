@@ -8,17 +8,15 @@ const links = [
   { href: "#services", label: "Services" },
   { href: "#how-it-works", label: "How it works" },
   { href: "#partner", label: "Partner" },
-  { href: "#faq", label: "FAQ" },
   { href: "/about", label: "About" },
-  { href: "#contact", label: "Contact" },
 ];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-ink/5 bg-cream/90 backdrop-blur">
-      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:px-6">
+    <header className="sticky top-0 z-50 border-b border-black/5 bg-cream/90 backdrop-blur-xl">
+      <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-5 sm:px-8">
         <Link href="/" aria-label="Foodbyte home" onClick={() => setOpen(false)}>
           <Image
             src="/logo.png"
@@ -26,17 +24,17 @@ export default function Header() {
             width={271}
             height={89}
             priority
-            className="h-9 w-auto"
+            className="h-8 w-auto sm:h-9"
           />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
           {links.map((l) =>
             l.href.startsWith("/") ? (
               <Link
                 key={l.href}
                 href={l.href}
-                className="text-sm font-bold text-ink/70 transition-colors hover:text-brand-dark"
+                className="text-sm font-extrabold text-ink/65 transition-colors hover:text-ink"
               >
                 {l.label}
               </Link>
@@ -44,7 +42,7 @@ export default function Header() {
               <a
                 key={l.href}
                 href={l.href}
-                className="text-sm font-bold text-ink/70 transition-colors hover:text-brand-dark"
+                className="text-sm font-extrabold text-ink/65 transition-colors hover:text-ink"
               >
                 {l.label}
               </a>
@@ -55,16 +53,16 @@ export default function Header() {
         <div className="flex items-center gap-3">
           <a
             href="#download"
-            className="hidden rounded-full bg-brand px-5 py-2.5 text-sm font-extrabold text-white shadow-sm transition-colors hover:bg-brand-dark sm:block"
+            className="hidden rounded-full bg-ink px-5 py-2.5 text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-black sm:block"
           >
-            Get the app
+            Order now <span aria-hidden="true">↗</span>
           </a>
           <button
             type="button"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen(!open)}
-            className="rounded-lg p-2 text-ink md:hidden"
+            className="rounded-xl border border-ink/10 bg-white p-2 text-ink lg:hidden"
           >
             <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
               {open ? (
@@ -78,7 +76,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav aria-label="Mobile" className="border-t border-ink/5 bg-cream px-4 pb-6 pt-2 md:hidden">
+        <nav aria-label="Mobile" className="border-t border-ink/5 bg-cream px-5 pb-6 pt-2 lg:hidden">
           {links.map((l) =>
             l.href.startsWith("/") ? (
               <Link
@@ -103,7 +101,7 @@ export default function Header() {
           <a
             href="#download"
             onClick={() => setOpen(false)}
-            className="mt-2 block rounded-full bg-brand px-5 py-3 text-center text-sm font-extrabold text-white"
+            className="mt-2 block rounded-full bg-ink px-5 py-3 text-center text-sm font-extrabold text-white"
           >
             Get the app
           </a>

@@ -10,7 +10,7 @@ const socials = [
 export default function Footer() {
   return (
     <footer id="contact" className="bg-ink text-white">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-3">
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Image
             src="/logo-white.png"
@@ -19,7 +19,7 @@ export default function Footer() {
             height={90}
             className="h-9 w-auto"
           />
-          <p className="mt-4 max-w-xs font-medium leading-relaxed text-white/60">
+          <p className="mt-5 max-w-sm font-semibold leading-relaxed text-white/50">
             A logistics and technology-driven company providing on-demand and
             scheduled delivery — food, packages and last-mile logistics for
             individuals and businesses.
@@ -59,7 +59,7 @@ export default function Footer() {
               {site.phoneDisplay}
             </a>
           </p>
-          <ul className="mt-4 flex gap-5">
+          <ul className="mt-5 flex gap-5">
             {socials.map((s) => (
               <li key={s.name}>
                 <a
@@ -75,7 +75,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <p className="mx-auto max-w-6xl px-4 py-6 text-sm font-medium text-white/40 sm:px-6">
+        <p className="mx-auto max-w-7xl px-5 py-6 text-sm font-medium text-white/40 sm:px-8">
           © {new Date().getFullYear()} {site.name}. All rights reserved. {fullAddress}.
         </p>
       </div>

@@ -24,13 +24,13 @@ export default function StoreBadges({ light = false }: { light?: boolean }) {
     ? "bg-white text-ink hover:bg-cream"
     : "bg-ink text-white hover:bg-black";
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="grid w-full grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
       <a
         href={site.appStoreUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Download Foodbyte on the App Store"
-        className={`${badge} flex items-center gap-3 rounded-xl px-5 py-2.5 transition-colors shadow-sm`}
+        className={`${badge} flex min-h-14 items-center justify-center gap-3 rounded-xl px-4 py-2.5 shadow-sm transition-colors sm:px-5`}
       >
         <AppleIcon />
         <span className="text-left leading-tight">
@@ -45,7 +45,7 @@ export default function StoreBadges({ light = false }: { light?: boolean }) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Get Foodbyte on Google Play"
-        className={`${badge} flex items-center gap-3 rounded-xl px-5 py-2.5 transition-colors shadow-sm`}
+        className={`${badge} flex min-h-14 items-center justify-center gap-3 rounded-xl px-4 py-2.5 shadow-sm transition-colors sm:px-5`}
       >
         <PlayIcon />
         <span className="text-left leading-tight">

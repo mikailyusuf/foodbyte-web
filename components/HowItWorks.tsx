@@ -23,22 +23,22 @@ const steps = [
 
 export default function HowItWorks() {
   return (
-    <section id="how-it-works" className="bg-white py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <p className="text-sm font-extrabold uppercase tracking-widest text-brand-deep">
+    <section id="how-it-works" className="bg-ink py-24 text-white lg:py-32">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <p className="text-sm font-black uppercase tracking-[0.18em] text-brand">
           How it works
         </p>
-        <h2 className="mt-2 max-w-2xl text-3xl font-black tracking-tight sm:text-4xl">
-          From craving to doorstep in four steps
+        <h2 className="display-type mt-4 max-w-3xl text-4xl font-black leading-tight sm:text-6xl">
+          Tap. Track. Enjoy.
         </h2>
-        <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, i) => (
-            <li key={step.title} className="relative">
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand text-xl font-black text-white">
-                {i + 1}
+            <li key={step.title} className="relative border-t border-white/18 pt-7">
+              <span className="text-sm font-black text-brand">
+                0{i + 1}
               </span>
-              <h3 className="mt-4 text-lg font-extrabold">{step.title}</h3>
-              <p className="mt-2 font-medium leading-relaxed text-ink/70">
+              <h3 className="mt-7 text-xl font-black">{step.title}</h3>
+              <p className="mt-3 font-semibold leading-relaxed text-white/55">
                 {step.description}
               </p>
             </li>

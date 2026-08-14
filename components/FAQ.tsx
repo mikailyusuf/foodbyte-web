@@ -2,19 +2,19 @@ import { faqs } from "@/lib/site";
 
 export default function FAQ() {
   return (
-    <section id="faq" className="bg-white py-20">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6">
-        <p className="text-center text-sm font-extrabold uppercase tracking-widest text-brand-deep">
+    <section id="faq" className="bg-white py-24 lg:py-32">
+      <div className="mx-auto max-w-4xl px-5 sm:px-8">
+        <p className="text-center text-sm font-black uppercase tracking-[0.18em] text-brand-deep">
           FAQ
         </p>
-        <h2 className="mt-2 text-center text-3xl font-black tracking-tight sm:text-4xl">
-          Frequently asked questions
+        <h2 className="display-type mt-4 text-center text-4xl font-black sm:text-6xl">
+          Good questions.<br />Straight answers.
         </h2>
         <div className="mt-10 space-y-3">
           {faqs.map((faq) => (
             <details
               key={faq.question}
-              className="group rounded-2xl bg-cream px-6 py-4 ring-1 ring-ink/5 open:pb-6"
+              className="group rounded-2xl border border-ink/8 bg-cream px-6 py-5 open:pb-6"
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-extrabold [&::-webkit-details-marker]:hidden">
                 {faq.question}

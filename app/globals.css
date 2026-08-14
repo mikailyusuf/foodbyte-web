@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #ffa507;
-  --color-brand-dark: #e08f00;
-  --color-brand-deep: #b87400;
-  --color-ink: #1c1917;
-  --color-cream: #fff8ee;
-  --font-sans: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+  --color-brand: #ffad0a;
+  --color-brand-dark: #ee9600;
+  --color-brand-deep: #a76100;
+  --color-ink: #141310;
+  --color-cream: #f7f4ed;
+  --font-sans: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
 }
 
 html {
@@ -18,9 +18,110 @@ body {
   background: var(--color-cream);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  overflow-x: hidden;
 }
 
 ::selection {
   background: var(--color-brand);
-  color: #fff;
+  color: var(--color-ink);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.display-type {
+  letter-spacing: -0.055em;
+}
+
+.route-grid {
+  background-image: linear-gradient(rgba(20, 19, 16, 0.065) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 19, 16, 0.065) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+@keyframes float-phone {
+  0%, 100% { transform: translateY(0) rotate(3deg); }
+  50% { transform: translateY(-10px) rotate(1.5deg); }
+}
+
+@keyframes float-phone-left {
+  0%, 100% { transform: translateY(0) rotate(-10deg); }
+  50% { transform: translateY(13px) rotate(-7deg); }
+}
+
+@keyframes float-phone-right {
+  0%, 100% { transform: translateY(0) rotate(11deg); }
+  50% { transform: translateY(-13px) rotate(8deg); }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(.86) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes route-travel {
+  to { stroke-dashoffset: -44; }
+}
+
+@keyframes signal {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 173, 10, .35); }
+  50% { box-shadow: 0 0 0 10px rgba(255, 173, 10, 0); }
+}
+
+.float-phone {
+  animation: float-phone 6s ease-in-out infinite;
+}
+
+.float-phone-left {
+  animation: float-phone-left 7.5s ease-in-out infinite;
+}
+
+.float-phone-right {
+  animation: float-phone-right 6.5s ease-in-out infinite .5s;
+}
+
+.hero-rise {
+  animation: rise-in .75s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.hero-rise-delay-1 { animation-delay: .12s; }
+.hero-rise-delay-2 { animation-delay: .24s; }
+.hero-rise-delay-3 { animation-delay: .36s; }
+
+.pop-in {
+  animation: pop-in .7s cubic-bezier(.2, .8, .2, 1) .45s both;
+}
+
+.route-line {
+  animation: route-travel 2.8s linear infinite;
+}
+
+.status-signal {
+  animation: signal 2s ease-out infinite;
+}
+
+.phone-stage:hover .float-phone-left {
+  transform: translateX(-8px) rotate(-12deg);
+}
+
+.phone-stage:hover .float-phone-right {
+  transform: translateX(8px) rotate(13deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .float-phone,
+  .float-phone-left,
+  .float-phone-right,
+  .hero-rise,
+  .pop-in,
+  .route-line,
+  .status-signal { animation: none; }
 }
