@@ -8,7 +8,6 @@ export const site = {
   tagline: "Food & anything else, delivered fast in Maiduguri",
   description:
     "Foodbyte is a logistics and technology-driven company providing on-demand and scheduled delivery in Maiduguri, Nigeria. Order food from local vendors, send packages across the city, and get reliable last-mile delivery for your business.",
-
   appStoreUrl: "https://apps.apple.com/ng/app/foodbyte/id6747685892",
   playStoreUrl:
     "https://play.google.com/store/apps/details?id=com.afrifusionsys.foodbyt",
