@@ -12,6 +12,8 @@ export const site = {
   appStoreUrl: "https://apps.apple.com/ng/app/foodbyte/id6747685892",
   playStoreUrl:
     "https://play.google.com/store/apps/details?id=com.afrifusionsys.foodbyt",
+  // OneLink sends each visitor to the right store (or opens the app when installed).
+  appUrl: "https://onelink.to/gzvd8e",
 
   address: {
     street: "Block J Office 8, Kashim Shettima Plaza, Bama Road",

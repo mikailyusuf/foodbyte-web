@@ -1,7 +1,6 @@
 const stats = [
   { value: "20–45 min", label: "Average delivery time" },
   { value: "Live", label: "Real-time order tracking" },
-  { value: "Online / Cash", label: "Flexible payment options" },
   { value: "24/7", label: "Customer support" },
 ];
 

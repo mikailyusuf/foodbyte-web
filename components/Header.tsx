@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { site } from "@/lib/site";
 
 const links = [
   { href: "#services", label: "Services" },
@@ -52,10 +53,12 @@ export default function Header() {
 
         <div className="flex items-center gap-3">
           <a
-            href="#download"
+            href={site.appUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="hidden rounded-full bg-ink px-5 py-2.5 text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-black sm:block"
           >
-            Order now <span aria-hidden="true">↗</span>
+            Get the app <span aria-hidden="true">↗</span>
           </a>
           <button
             type="button"
@@ -99,11 +102,13 @@ export default function Header() {
             )
           )}
           <a
-            href="#download"
+            href={site.appUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={() => setOpen(false)}
             className="mt-2 block rounded-full bg-ink px-5 py-3 text-center text-sm font-extrabold text-white"
           >
-            Get the app
+            Get the app <span aria-hidden="true">↗</span>
           </a>
         </nav>
       )}

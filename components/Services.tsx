@@ -1,3 +1,5 @@
+import { site } from "@/lib/site";
+
 const services = [
   {
     title: "Food Delivery",
@@ -61,7 +63,7 @@ export default function Services() {
             <p className="mt-3 font-semibold leading-relaxed text-ink/58">
               {s.description}
             </p>
-            <a href="#download" className="mt-6 inline-flex items-center gap-2 text-sm font-black text-brand-deep">Get started <span aria-hidden="true">↗</span></a>
+            <a href={site.appUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 text-sm font-black text-brand-deep">Get started <span aria-hidden="true">↗</span></a>
           </article>
         ))}
       </div>

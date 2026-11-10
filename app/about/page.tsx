@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { site } from "@/lib/site";
@@ -90,41 +89,6 @@ export default function AboutPage() {
                 </p>
               </div>
             ))}
-          </div>
-        </section>
-
-        <section id="leadership" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <p className="text-sm font-extrabold uppercase tracking-widest text-brand-deep">
-            Leadership
-          </p>
-          <h2 className="mt-2 max-w-2xl text-3xl font-black tracking-tight sm:text-4xl">
-            Meet the founder
-          </h2>
-
-          <div className="mt-10 flex flex-col items-center gap-8 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-ink/5 sm:flex-row sm:items-start sm:p-10">
-            <Image
-              src="/founder.jpg"
-              alt="Mikail Kunle Yusuf, Founder and CEO of Foodbyte"
-              width={128}
-              height={128}
-              className="h-32 w-32 shrink-0 rounded-full object-cover ring-4 ring-brand/15"
-            />
-            <div>
-              <h3 className="text-2xl font-extrabold">Mikail Kunle Yusuf</h3>
-              <p className="mt-1 font-bold text-brand-deep">
-                Founder &amp; Chief Executive Officer
-              </p>
-              <p className="mt-1 text-sm font-bold text-ink/50">
-                {site.legalName} Foods and Deliveries Ltd
-              </p>
-              <p className="mt-4 max-w-2xl font-medium leading-relaxed text-ink/70">
-                Mikail founded Foodbyte to solve a problem he saw every day in
-                Maiduguri: getting food and essentials delivered quickly and
-                reliably. Under his leadership, Foodbyte has grown into a
-                trusted logistics and technology platform connecting local
-                vendors, riders and customers across the city.
-              </p>
-            </div>
           </div>
         </section>
       </main>

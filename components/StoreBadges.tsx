@@ -24,37 +24,28 @@ export default function StoreBadges({ light = false }: { light?: boolean }) {
     ? "bg-white text-ink hover:bg-cream"
     : "bg-ink text-white hover:bg-black";
   return (
-    <div className="grid w-full grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
+    <div className="w-full sm:w-auto">
       <a
-        href={site.appStoreUrl}
+        href={site.appUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Download Foodbyte on the App Store"
-        className={`${badge} flex min-h-14 items-center justify-center gap-3 rounded-xl px-4 py-2.5 shadow-sm transition-colors sm:px-5`}
+        aria-label="Get the Foodbyte app"
+        className={`${badge} flex min-h-14 w-full items-center justify-center gap-3 rounded-xl px-5 py-2.5 shadow-sm transition-all hover:-translate-y-0.5 sm:w-auto`}
       >
-        <AppleIcon />
+        <span className="flex -space-x-3" aria-hidden="true">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-current/10"><AppleIcon /></span>
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-current/10"><PlayIcon /></span>
+        </span>
         <span className="text-left leading-tight">
-          <span className="block text-[0.65rem] font-semibold uppercase tracking-wide opacity-80">
-            Download on the
+          <span className="block text-[0.65rem] font-bold uppercase tracking-wide opacity-65">
+            Available on iPhone &amp; Android
           </span>
-          <span className="block text-lg font-extrabold -mt-0.5">App Store</span>
+          <span className="block text-lg font-extrabold -mt-0.5">Get the Foodbyte app <span aria-hidden="true">↗</span></span>
         </span>
       </a>
-      <a
-        href={site.playStoreUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Get Foodbyte on Google Play"
-        className={`${badge} flex min-h-14 items-center justify-center gap-3 rounded-xl px-4 py-2.5 shadow-sm transition-colors sm:px-5`}
-      >
-        <PlayIcon />
-        <span className="text-left leading-tight">
-          <span className="block text-[0.65rem] font-semibold uppercase tracking-wide opacity-80">
-            Get it on
-          </span>
-          <span className="block text-lg font-extrabold -mt-0.5">Google Play</span>
-        </span>
-      </a>
+      <p className={`mt-3 text-center text-xs font-semibold ${light ? "text-white/55" : "text-ink/50"}`}>
+        One link routes you to the right app store.
+      </p>
     </div>
   );
 }

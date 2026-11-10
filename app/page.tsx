@@ -62,7 +62,7 @@ const mobileAppLd = {
   applicationCategory: "FoodApplication",
   description: site.description,
   offers: { "@type": "Offer", price: "0", priceCurrency: "NGN" },
-  installUrl: [site.appStoreUrl, site.playStoreUrl],
+  installUrl: site.appUrl,
   publisher: { "@type": "Organization", name: site.name, url: site.url },
 };
 
