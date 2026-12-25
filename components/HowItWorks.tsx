@@ -1,13 +1,15 @@
+import Reveal from "./Reveal";
+
 const steps = [
   {
-    title: "Browse vendors",
+    title: "Pick a place",
     description:
-      "Open the Foodbyte app and explore restaurants, supermarkets and pharmacies near you.",
+      "Open Foodbyte and browse restaurants and grocery stores near you.",
   },
   {
     title: "Place your order",
     description:
-      "Pick your meals or request a package pickup, then pay online or choose cash on delivery.",
+      "Add what you want to your cart and pay securely in the app.",
   },
   {
     title: "Track in real time",
@@ -17,33 +19,42 @@ const steps = [
   {
     title: "Delivered to your door",
     description:
-      "Get your order in as little as 20 minutes. Rate your experience and reorder in a tap.",
+      "Your rider hands it over at your door. Rate your experience and reorder in a tap.",
   },
 ];
 
 export default function HowItWorks() {
   return (
-    <section id="how-it-works" className="bg-ink py-24 text-white lg:py-32">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <p className="text-sm font-black uppercase tracking-[0.18em] text-brand">
-          How it works
-        </p>
-        <h2 className="display-type mt-4 max-w-3xl text-4xl font-black leading-tight sm:text-6xl">
-          Tap. Track. Enjoy.
-        </h2>
-        <ol className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((step, i) => (
-            <li key={step.title} className="relative border-t border-white/18 pt-7">
-              <span className="text-sm font-black text-brand">
-                0{i + 1}
-              </span>
-              <h3 className="mt-7 text-xl font-black">{step.title}</h3>
-              <p className="mt-3 font-semibold leading-relaxed text-white/55">
-                {step.description}
-              </p>
-            </li>
-          ))}
-        </ol>
+    <section id="how-it-works" className="px-3 sm:px-5">
+      <div className="mx-auto max-w-[88rem] rounded-[2.5rem] bg-ink py-20 text-white sm:py-24 lg:py-28">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand">How it works</p>
+              <h2 className="display-type mt-4 text-4xl font-extrabold leading-tight sm:text-6xl">Tap. Track. Enjoy.</h2>
+            </div>
+            <p className="max-w-md text-lg leading-relaxed text-white/55">
+              You stay where you are. We go to the restaurant or store, and
+              you watch your order the whole way.
+            </p>
+          </div>
+          <ol className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map((step, i) => (
+              <Reveal
+                as="li"
+                key={step.title}
+                delay={i * 110}
+                className="group rounded-3xl bg-white/[0.04] p-7 ring-1 ring-white/10 transition hover:bg-white/[0.07]"
+              >
+                <span className="display-type flex h-11 w-11 items-center justify-center rounded-full bg-brand text-lg font-bold text-ink transition-transform duration-500 group-hover:scale-110">
+                  {i + 1}
+                </span>
+                <h3 className="display-type mt-10 text-xl font-bold">{step.title}</h3>
+                <p className="mt-3 leading-relaxed text-white/55">{step.description}</p>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );

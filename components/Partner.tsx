@@ -1,10 +1,11 @@
 import { mailtoLink, whatsappLink } from "@/lib/site";
+import Reveal from "./Reveal";
 
 const partners = [
   {
     title: "Become a Vendor",
     description:
-      "Own a restaurant, supermarket or pharmacy in Maiduguri? List your business on Foodbyte and reach thousands of hungry customers — we handle the delivery.",
+      "Own a restaurant, supermarket or grocery store in Maiduguri? List your business on Foodbyte and reach thousands of customers. We handle the delivery.",
     perks: ["Free onboarding", "New customers every day", "We deliver for you"],
     mailSubject: "Vendor partnership with Foodbyte",
     whatsappMessage:
@@ -34,33 +35,35 @@ export default function Partner() {
     <section id="partner" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
       <div className="grid gap-5 lg:grid-cols-2 lg:items-end">
         <div>
-          <p className="text-sm font-black uppercase tracking-[0.18em] text-brand-deep">Partner with us</p>
-          <h2 className="display-type mt-4 max-w-2xl text-4xl font-black leading-tight sm:text-6xl">Move your hustle forward.</h2>
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand-deep">Partner with us</p>
+          <h2 className="display-type mt-4 max-w-2xl text-4xl font-extrabold leading-tight sm:text-6xl">Grow with Foodbyte.</h2>
         </div>
-        <p className="max-w-xl text-lg font-semibold leading-relaxed text-ink/55 lg:justify-self-end">Whether you sell great food or know every street in Maiduguri, there&apos;s a place for you in the Foodbyte network.</p>
+        <p className="max-w-xl text-lg leading-relaxed text-ink/60 lg:justify-self-end">
+          Whether you cook great food or know every street in Maiduguri,
+          there&apos;s a place for you in the Foodbyte network.
+        </p>
       </div>
-      <div className="mt-14 grid gap-5 md:grid-cols-2">
-        {partners.map((p) => (
-          <article
+      <div className="mt-12 grid gap-4 md:grid-cols-2">
+        {partners.map((p, i) => (
+          <Reveal
+            as="article"
             key={p.title}
-            className="flex flex-col rounded-[2rem] bg-white p-8 ring-1 ring-ink/8 sm:p-10"
+            delay={i * 140}
+            className={`flex flex-col rounded-[2rem] p-8 transition-transform duration-500 hover:-translate-y-1 sm:p-10 ${i === 0 ? "bg-brand-soft" : "bg-white ring-1 ring-ink/8"}`}
           >
-            <h3 className="text-3xl font-black">{p.title}</h3>
-            <p className="mt-4 font-semibold leading-relaxed text-ink/60">
-              {p.description}
-            </p>
-            <ul className="mt-4 space-y-2 text-sm font-bold text-ink/60">
+            <h3 className="display-type text-3xl font-extrabold">{p.title}</h3>
+            <p className="mt-4 leading-relaxed text-ink/65">{p.description}</p>
+            <ul className="mt-6 flex flex-wrap gap-2">
               {p.perks.map((perk) => (
-                <li key={perk} className="flex items-center gap-2">
-                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand" />
+                <li key={perk} className="rounded-full bg-white px-3.5 py-1.5 text-sm font-semibold text-ink/75 ring-1 ring-ink/8">
                   {perk}
                 </li>
               ))}
             </ul>
-            <div className="mt-6 flex flex-wrap gap-3 pt-2">
+            <div className="mt-auto flex flex-wrap gap-3 pt-8">
               <a
                 href={mailtoLink(p.mailSubject)}
-                className="rounded-full bg-ink px-6 py-3 text-sm font-extrabold text-white transition-colors hover:bg-black"
+                className="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-black"
               >
                 Email us
               </a>
@@ -68,13 +71,13 @@ export default function Partner() {
                 href={whatsappLink(p.whatsappMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-extrabold text-white transition-opacity hover:opacity-90"
+                className="flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
               >
                 <WhatsAppIcon />
                 WhatsApp
               </a>
             </div>
-          </article>
+          </Reveal>
         ))}
       </div>
     </section>

@@ -1,102 +1,92 @@
-import Image from "next/image";
+import Phone from "./Phone";
 import StoreBadges from "./StoreBadges";
-import { site } from "@/lib/site";
+import OrderStatus from "./OrderStatus";
+import RotatingWord from "./RotatingWord";
+
+// Food and grocery lines take turns: the restaurants and the stores.
+const lines: [string, string][] = [
+  ["Craving", "jollof?"],
+  ["Need", "groceries?"],
+  ["Craving", "suya?"],
+  ["Out of", "milk?"],
+  ["Craving", "shawarma?"],
+  ["Need", "fresh veg?"],
+  ["Craving", "kilishi?"],
+  ["Out of", "rice?"],
+];
 
 export default function Hero() {
   return (
-    <section className="overflow-hidden bg-ink text-white">
-      <div className="mx-auto grid min-h-[calc(100svh-4.5rem)] max-w-[90rem] lg:grid-cols-[1.03fr_.97fr]">
-        <div className="flex items-center px-5 py-12 sm:px-8 sm:py-16 lg:px-16 xl:px-24">
-          <div className="max-w-2xl">
-            <p className="hero-rise mb-5 flex items-center gap-3 text-[.68rem] font-black uppercase tracking-[0.16em] text-white/65 min-[380px]:text-xs sm:mb-6 sm:text-sm sm:tracking-[0.18em]">
-              <span className="status-signal h-2.5 w-2.5 rounded-full bg-brand" />
-              Maiduguri&apos;s everyday delivery app
-            </p>
-            <h1 className="display-type hero-rise hero-rise-delay-1 text-[2.8rem] font-black leading-[.94] min-[380px]:text-[3.15rem] sm:text-7xl lg:text-[5.35rem]">
-              Your city,<br />
-              <span className="text-brand">delivered.</span>
-            </h1>
-            <p className="hero-rise hero-rise-delay-2 mt-6 max-w-xl text-base font-semibold leading-relaxed text-white/68 sm:mt-7 sm:text-xl">
-              Hot meals, everyday essentials and packages—picked up, tracked
-              live and delivered across Maiduguri.
-            </p>
+    <section className="relative -mt-[4.75rem] overflow-hidden bg-ink pt-[4.75rem] text-white">
+      {/* Backdrop: a dotted grid fading out, and slow-drifting warm glows. */}
+      <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0" />
+      <div aria-hidden="true" className="blob blob-a pointer-events-none absolute -left-40 top-24 h-[28rem] w-[28rem] rounded-full bg-brand/25 blur-[120px]" />
+      <div aria-hidden="true" className="blob blob-b pointer-events-none absolute -right-40 top-60 h-[30rem] w-[30rem] rounded-full bg-[#ff6a00]/20 blur-[130px]" />
 
-            <div className="hero-rise hero-rise-delay-3 mt-8 max-w-md sm:mt-9" id="download-hero">
-              <StoreBadges light />
-            </div>
+      <div className="relative mx-auto max-w-7xl px-5 pt-14 text-center sm:px-8 sm:pt-16">
+        <p className="hero-rise inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/5 py-1.5 pl-2.5 pr-4 text-xs font-medium text-white/75 backdrop-blur sm:text-sm">
+          <span className="status-signal h-2 w-2 rounded-full bg-brand" />
+          Now delivering across Maiduguri
+        </p>
 
-            <div className="hero-rise hero-rise-delay-3 mt-8 flex flex-col gap-3 border-t border-white/12 pt-6 text-xs font-bold text-white/55 min-[420px]:flex-row min-[420px]:flex-wrap min-[420px]:gap-x-6 sm:mt-10 sm:text-sm">
-              <span className="flex items-center gap-2"><CheckIcon /> 20–45 min food delivery</span>
-              <span className="flex items-center gap-2"><CheckIcon /> Live rider tracking</span>
-            </div>
+        <h1 className="display-type hero-rise hero-rise-delay-1 mt-7 font-extrabold">
+          <span className="sr-only">Craving jollof? Need groceries? Stay put. We&apos;ll bring it.</span>
+          <span aria-hidden="true" className="block text-[3.4rem] leading-[0.95] min-[420px]:text-7xl sm:text-8xl lg:text-[6.6rem] xl:text-[7.4rem]">
+            <RotatingWord
+              words={lines.map(([lead, item]) => (
+                // Two lines on phones, one line from small tablets up.
+                <span key={item} className="flex flex-col items-center sm:block">
+                  <span>{lead} </span>
+                  <span className="text-brand">{item}</span>
+                </span>
+              ))}
+            />
+          </span>
+          <span aria-hidden="true" className="mt-4 block text-[1.9rem] leading-none text-white/85 min-[420px]:text-4xl sm:text-5xl">
+            Stay put. We&apos;ll bring it.
+          </span>
+        </h1>
+
+        <div className="hero-rise hero-rise-delay-2 mt-9 flex justify-center">
+          <StoreBadges tone="light" />
+        </div>
+      </div>
+
+      {/* Three phones rise in and fan out, with live cards floating around them. */}
+      <div className="relative mx-auto mt-12 h-[25rem] max-w-5xl sm:h-[32rem] lg:h-[34rem]">
+        <div aria-hidden="true" className="halo pointer-events-none absolute left-1/2 top-10 h-[26rem] w-[26rem] -translate-x-1/2 rounded-full sm:h-[34rem] sm:w-[34rem]" />
+
+        <div className="phone-in phone-in-left absolute bottom-[-9rem] left-1/2 w-[38%] max-w-[15rem] sm:bottom-[-11rem]" style={{ transform: "translateX(-118%) translateY(-6%) rotate(-11deg)" }}>
+          <Phone src="/app/vendor.webp" alt="A restaurant's page and menu in the Foodbyte app" className="float-y float-delay" />
+        </div>
+        <div className="phone-in phone-in-right absolute bottom-[-9rem] left-1/2 w-[38%] max-w-[15rem] sm:bottom-[-11rem]" style={{ transform: "translateX(18%) translateY(-6%) rotate(11deg)" }}>
+          <Phone src="/app/dish.webp" alt="A dish in the Foodbyte app, with Add to cart and Order now" className="float-y" />
+        </div>
+        <div className="phone-in phone-in-center absolute bottom-[-6rem] left-1/2 z-10 w-[46%] max-w-[17.5rem] sm:bottom-[-7rem]" style={{ transform: "translateX(-50%)" }}>
+          <Phone src="/app/home.webp" alt="The Foodbyte app home screen: nearby restaurants and grocery stores in Maiduguri" eager className="float-y float-delay-2" />
+        </div>
+
+        <div className="pop-in absolute left-1 top-2 z-20 sm:left-6 sm:top-16 lg:left-0">
+          <OrderStatus tone="light" />
+        </div>
+
+        <div className="pop-in pop-in-late absolute right-1 top-28 z-20 hidden items-center gap-3 rounded-2xl bg-white p-3 pr-5 text-ink shadow-2xl sm:flex lg:right-0 lg:top-24">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="3" y="11" width="18" height="10" rx="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+          </span>
+          <div className="text-left">
+            <p className="text-sm font-bold">Paid in the app</p>
+            <p className="text-xs text-ink/55">Secure checkout</p>
           </div>
         </div>
 
-        <div className="phone-stage route-grid relative flex min-h-[32rem] items-center justify-center overflow-hidden bg-brand px-4 py-10 min-[420px]:min-h-[36rem] sm:min-h-[39rem] sm:px-5 sm:py-14 lg:min-h-full">
-          <div className="absolute left-[8%] top-[12%] h-4 w-4 rounded-full bg-ink ring-8 ring-ink/10" />
-          <div className="absolute bottom-[14%] right-[9%] h-4 w-4 rounded-full bg-white ring-8 ring-white/25" />
-          <svg className="absolute inset-0 h-full w-full opacity-45" viewBox="0 0 700 760" fill="none" aria-hidden="true">
-            <path className="route-line" d="M62 103C243 92 129 242 313 264s91 182 259 194c89 7 58 157 68 198" stroke="#141310" strokeWidth="3" strokeDasharray="10 12" />
-          </svg>
-
-          <div className="pop-in absolute left-4 top-6 z-30 rounded-xl bg-white px-3 py-2.5 text-ink shadow-xl sm:left-12 sm:top-20 sm:rounded-2xl sm:px-4 sm:py-3">
-            <p className="text-[.55rem] font-black uppercase tracking-wider text-ink/45 sm:text-[.65rem]">Average arrival</p>
-            <p className="mt-0.5 text-base font-black sm:text-xl">28 mins</p>
-          </div>
-
-          <Image
-            src="/mockup-3.png"
-            alt="Foodbyte welcome screen showing a local meal"
-            width={316}
-            height={475}
-            className="float-phone-left absolute left-[-13%] z-0 block w-[11rem] drop-shadow-[0_24px_28px_rgba(20,19,16,.22)] min-[420px]:left-[-6%] min-[420px]:w-[12rem] sm:left-[4%] sm:w-[13.5rem] xl:left-[8%] xl:w-[15rem]"
-          />
-
-          <Image
-            src="/mockup-2.png"
-            alt={`${site.name} app home screen showing local restaurants and dishes in Maiduguri`}
-            width={218}
-            height={451}
-            priority
-            className="float-phone relative z-20 w-[13.5rem] drop-shadow-[0_32px_35px_rgba(20,19,16,.35)] min-[380px]:w-[14.5rem] sm:w-[17rem] xl:w-[18rem]"
-          />
-
-          <Image
-            src="/mockup-1.png"
-            alt="Foodbyte app splash screen"
-            width={315}
-            height={475}
-            className="float-phone-right absolute right-[-13%] z-10 block w-[10.5rem] drop-shadow-[0_24px_28px_rgba(20,19,16,.22)] min-[420px]:right-[-5%] min-[420px]:w-[11.5rem] sm:right-[1%] sm:w-[12.5rem] xl:right-[7%] xl:w-[14.5rem]"
-          />
-
-          <div className="pop-in absolute bottom-6 right-3 z-30 w-44 rounded-xl bg-ink p-3 text-white shadow-2xl sm:bottom-20 sm:right-12 sm:w-56 sm:rounded-2xl sm:p-4">
-            <div className="flex items-center gap-2.5 sm:gap-3">
-              <span className="status-signal flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-base text-ink sm:h-10 sm:w-10 sm:text-lg">✓</span>
-              <div>
-                <p className="text-[.65rem] font-bold text-white/50 sm:text-xs">Order status</p>
-                <p className="text-sm font-black sm:text-base">Rider is on the way</p>
-              </div>
-            </div>
-          </div>
+        <div className="pop-in pop-in-later absolute bottom-24 right-2 z-20 hidden rounded-full bg-brand px-5 py-3 text-sm font-bold text-ink shadow-2xl md:block lg:-right-4">
+          Restaurants · Groceries · Parcels
         </div>
       </div>
     </section>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      className="h-4 w-4 text-brand"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="3"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M20 6L9 17l-5-5" />
-    </svg>
   );
 }

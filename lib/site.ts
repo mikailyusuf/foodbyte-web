@@ -5,14 +5,19 @@ export const site = {
   email: "info@foodbyte.ng",
   whatsappNumber: "2349133389120",
   phoneDisplay: "0913 338 9120",
-  tagline: "Food & anything else, delivered fast in Maiduguri",
+  tagline: "Restaurants and stores in Maiduguri, delivered to your door",
   description:
-    "Foodbyte is a logistics and technology-driven company providing on-demand and scheduled delivery in Maiduguri, Nigeria. Order food from local vendors, send packages across the city, and get reliable last-mile delivery for your business.",
+    "Foodbyte is an on-demand delivery app for Maiduguri, Nigeria. Order from restaurants and grocery stores and a rider brings it to your door, so you never have to make the trip. Send packages across the city too.",
   appStoreUrl: "https://apps.apple.com/ng/app/foodbyte/id6747685892",
+  appStoreId: "6747685892",
   playStoreUrl:
     "https://play.google.com/store/apps/details?id=com.afrifusionsys.foodbyt",
   // OneLink sends each visitor to the right store (or opens the app when installed).
   appUrl: "https://onelink.to/gzvd8e",
+
+  // The customer app, as the deep-link verification files name it.
+  androidPackage: "com.afrifusionsys.foodbyt",
+  iosAppIds: ["3AS3NHW9D4.com.afrifusion.foodbytapp"],
 
   address: {
     street: "Block J Office 8, Kashim Shettima Plaza, Bama Road",
@@ -44,17 +49,17 @@ export const faqs = [
   {
     question: "Where does Foodbyte deliver?",
     answer:
-      "Foodbyte currently delivers across Maiduguri, Borno State, Nigeria — with more Nigerian cities coming soon. We deliver food from local vendors as well as packages and parcels city-wide.",
+      "Foodbyte currently delivers across Maiduguri, Borno State, Nigeria — with more Nigerian cities coming soon. We deliver from restaurants and grocery stores, and carry parcels across the city.",
   },
   {
-    question: "How long does delivery take?",
+    question: "Can I order groceries?",
     answer:
-      "Most food orders arrive within 20–45 minutes, depending on the vendor's preparation time and your location. Package dispatch and scheduled deliveries run on the time you choose.",
+      "Yes. Alongside restaurants, Foodbyte has grocery stores and supermarkets in Maiduguri. Add your groceries and household essentials to your cart and a rider brings them to your door.",
   },
   {
     question: "How can I pay for my order?",
     answer:
-      "You can pay online securely in the app, or choose cash on delivery — whichever is easier for you.",
+      "All payments are made securely in the Foodbyte app when you place your order, so there's no cash to hand over at the door.",
   },
   {
     question: "Can I track my order?",
@@ -64,11 +69,11 @@ export const faqs = [
   {
     question: "How do I become a Foodbyte vendor?",
     answer:
-      "Restaurants, supermarkets, pharmacies and other businesses in Maiduguri can join Foodbyte and reach thousands of new customers. Email info@foodbyte.ng or message us on WhatsApp and our team will onboard you.",
+      "Restaurants, supermarkets, grocery stores and other businesses in Maiduguri can join Foodbyte and reach thousands of new customers. Email info@foodbyte.ng or message us on WhatsApp and our team will onboard you.",
   },
   {
-    question: "Can Foodbyte deliver packages, not just food?",
+    question: "Can Foodbyte deliver parcels, not just food and groceries?",
     answer:
-      "Absolutely. Beyond food delivery, Foodbyte offers package dispatch and last-mile logistics for individuals and businesses — on-demand or scheduled.",
+      "Yes. Send a parcel from the app: a rider picks it up and delivers it across Maiduguri, on demand or at a time you choose.",
   },
 ] as const;
