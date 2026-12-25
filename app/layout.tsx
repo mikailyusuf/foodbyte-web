@@ -1,15 +1,32 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, Inter } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-bricolage",
+  display: "swap",
+});
+
+export const viewport: Viewport = {
+  themeColor: "#faf7f0",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Foodbyte — Food Delivery & Logistics in Maiduguri, Nigeria",
+    default: "Foodbyte: Food and Grocery Delivery in Maiduguri",
     template: "%s | Foodbyte",
   },
   description:
-    "Order food online from local vendors in Maiduguri, send packages across the city, and get reliable last-mile delivery. Download the Foodbyte app on iPhone or Android — delivery in 20–45 minutes.",
+    "Skip the trip. Order from restaurants, supermarkets and pharmacies in Maiduguri and get it delivered to your door in 20–45 minutes. Get the Foodbyte app on iPhone or Android.",
   keywords: [
     "food delivery Maiduguri",
     "order food online Maiduguri",
@@ -19,23 +36,24 @@ export const metadata: Metadata = {
     "delivery service Borno State",
     "restaurant delivery Nigeria",
     "last-mile logistics Nigeria",
-    "dispatch rider Maiduguri",
+    "grocery delivery Maiduguri",
+    "food delivery app Maiduguri",
   ],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: site.url,
     siteName: site.name,
-    title: "Foodbyte — Food Delivery & Logistics in Maiduguri, Nigeria",
+    title: "Foodbyte: Food and Grocery Delivery in Maiduguri",
     description:
-      "Food from local vendors, package dispatch and last-mile logistics — delivered fast in Maiduguri. Get the Foodbyte app on iPhone and Android.",
+      "Order from restaurants and stores in Maiduguri and get it delivered to your door. Get the Foodbyte app on iPhone and Android.",
     locale: "en_NG",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Foodbyte — Food Delivery & Logistics in Maiduguri, Nigeria",
+    title: "Foodbyte: Food and Grocery Delivery in Maiduguri",
     description:
-      "Food from local vendors, package dispatch and last-mile logistics — delivered fast in Maiduguri. Get the Foodbyte app on iPhone and Android.",
+      "Order from restaurants and stores in Maiduguri and get it delivered to your door. Get the Foodbyte app on iPhone and Android.",
   },
   robots: {
     index: true,
@@ -47,10 +65,8 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  icons: {
-    icon: "/favicon.ico",
-    apple: "/logo192.png",
-  },
+  // Safari on iPhone shows a "Get the app" banner (or "Open" when installed).
+  itunes: { appId: site.appStoreId },
 };
 
 export default function RootLayout({
@@ -59,7 +75,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html
+      lang="en"
+      className={`${inter.variable} ${bricolage.variable} h-full antialiased`}
+    >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

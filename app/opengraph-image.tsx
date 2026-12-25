@@ -4,13 +4,13 @@ import { join } from "node:path";
 import { site } from "@/lib/site";
 
 export const alt =
-  "Foodbyte — Food Delivery & Logistics in Maiduguri, Nigeria";
+  "Foodbyte: food and grocery delivery in Maiduguri";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OpengraphImage() {
   const logo = await readFile(
-    join(process.cwd(), "public", "logo-white.png")
+    join(process.cwd(), "public", "logo.png")
   );
   const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
 
@@ -24,16 +24,16 @@ export default async function OpengraphImage() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#FFA507",
+          backgroundColor: "#FFAD0A",
           gap: 36,
         }}
       >
-        <img src={logoSrc} alt="" width={542} height={180} />
+        <img src={logoSrc} alt="" width={600} height={196} />
         <div
           style={{
             fontSize: 40,
             fontWeight: 700,
-            color: "#ffffff",
+            color: "#141310",
             textAlign: "center",
             maxWidth: 900,
           }}
@@ -43,7 +43,7 @@ export default async function OpengraphImage() {
         <div
           style={{
             fontSize: 26,
-            color: "rgba(255,255,255,0.85)",
+            color: "rgba(20,19,16,0.7)",
           }}
         >
           Get the app on the App Store &amp; Google Play

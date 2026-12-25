@@ -1,8 +1,12 @@
 # Foodbyte Website
 
-Marketing website for [Foodbyte](https://foodbyte.ng) — food delivery, package
-dispatch and last-mile logistics in Maiduguri, Nigeria. Built with Next.js
-(App Router), TypeScript and Tailwind CSS. Fully static — no backend.
+Website for [Foodbyte](https://foodbyte.ng), the on-demand delivery app for
+Maiduguri, Nigeria: order from restaurants, supermarkets and pharmacies without
+making the trip. Built with Next.js (App Router), TypeScript and Tailwind CSS.
+
+The marketing pages are static. The pages that shared links open
+(`/dish/{id}` and `/vendor/{id}`) are rendered on the server from the Foodbyte
+API, and `/.well-known/` serves the files that let those links open the app.
 
 ## Develop
 
@@ -23,10 +27,35 @@ npm run lint
   (Organization, LocalBusiness, MobileApplication, FAQPage).
 - `app/opengraph-image.tsx` — social share card, generated at build time.
 - `app/sitemap.ts` / `app/robots.ts` — generate `/sitemap.xml` and `/robots.txt`.
+- `app/icon.png`, `app/apple-icon.png`, `app/favicon.ico` — the round black
+  Foodbyte logo, used as the favicon and home-screen icon.
+
+## Links that open the app
+
+- `app/dish/[dishId]` and `app/vendor/[vendorId]` — the page a shared link
+  shows when the app isn't installed: the dish or restaurant, with App Store
+  and Google Play buttons. A dish or vendor that's gone or hidden gets a
+  "not available" page (HTTP 404). Data comes from `lib/api.ts` and refreshes
+  every five minutes.
+- `app/.well-known/assetlinks.json` (Android) and
+  `app/.well-known/apple-app-site-association` (iOS) — built from
+  `lib/app-links.ts`. They cover `/dish/*` and `/vendor/*` only.
+- Both `foodbyte.ng` and `www.foodbyte.ng` must serve `/.well-known/*`
+  themselves: **no redirect** from one host to the other on those paths, or
+  the phone won't verify the link.
+
+Environment variables (see `.env.example`):
+
+| Name | Used for |
+|---|---|
+| `API_BASE_URL` | The Foodbyte API, ending in `/api`. Server only. |
+| `ANDROID_SHA256_FINGERPRINTS` | The Android signing-key fingerprints for `assetlinks.json`, comma-separated. Read at build time. |
 
 ## Before launch — fill these in (`lib/site.ts`)
 
-1. `socials` — Twitter/Instagram/Facebook URLs are `#` placeholders.
+1. `socials` — Twitter/Instagram/Facebook URLs are `#` placeholders (hidden in
+   the footer until set).
+2. `API_BASE_URL` and `ANDROID_SHA256_FINGERPRINTS` in the host's settings.
 
 ## Deploy
 

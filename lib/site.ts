@@ -5,14 +5,19 @@ export const site = {
   email: "info@foodbyte.ng",
   whatsappNumber: "2349133389120",
   phoneDisplay: "0913 338 9120",
-  tagline: "Food & anything else, delivered fast in Maiduguri",
+  tagline: "Restaurants and stores in Maiduguri, delivered to your door",
   description:
-    "Foodbyte is a logistics and technology-driven company providing on-demand and scheduled delivery in Maiduguri, Nigeria. Order food from local vendors, send packages across the city, and get reliable last-mile delivery for your business.",
+    "Foodbyte is an on-demand delivery app for Maiduguri, Nigeria. Order from restaurants, supermarkets and pharmacies and a rider brings it to your door, so you never have to make the trip. Send packages across the city too.",
   appStoreUrl: "https://apps.apple.com/ng/app/foodbyte/id6747685892",
+  appStoreId: "6747685892",
   playStoreUrl:
     "https://play.google.com/store/apps/details?id=com.afrifusionsys.foodbyt",
   // OneLink sends each visitor to the right store (or opens the app when installed).
   appUrl: "https://onelink.to/gzvd8e",
+
+  // The customer app, as the deep-link verification files name it.
+  androidPackage: "com.afrifusionsys.foodbyt",
+  iosAppIds: ["3AS3NHW9D4.com.afrifusion.foodbytapp"],
 
   address: {
     street: "Block J Office 8, Kashim Shettima Plaza, Bama Road",

@@ -1,72 +1,100 @@
+import Image from "next/image";
 import { site } from "@/lib/site";
 
-const services = [
-  {
-    title: "Food Delivery",
-    description:
-      "Order from your favourite restaurants and local vendors in Maiduguri — jollof rice, suya, pizza, burgers and more, hot at your door in 20–45 minutes.",
-    icon: (
-      <svg viewBox="0 0 24 24" aria-hidden="true" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
-        <path d="M7 2v20" />
-        <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
-      </svg>
-    ),
-  },
-  {
-    title: "Package Dispatch",
-    description:
-      "Send parcels, documents and gifts anywhere in the city on demand. Our riders pick up from you and deliver the same day, tracked from start to finish.",
-    icon: (
-      <svg viewBox="0 0 24 24" aria-hidden="true" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-        <path d="M3.29 7 12 12l8.71-5" />
-        <path d="M12 22V12" />
-      </svg>
-    ),
-  },
-  {
-    title: "Last-Mile Logistics",
-    description:
-      "Reliable on-demand and scheduled delivery for businesses — from daily vendor orders to bulk dispatch, powered by our rider network and technology.",
-    icon: (
-      <svg viewBox="0 0 24 24" aria-hidden="true" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
-        <path d="M15 18H9" />
-        <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
-        <circle cx="17" cy="18" r="2" />
-        <circle cx="7" cy="18" r="2" />
-      </svg>
-    ),
-  },
-];
+function Arrow() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M7 17 17 7M8 7h9v9" />
+    </svg>
+  );
+}
+
+function CardLink({ light = false }: { light?: boolean }) {
+  return (
+    <a
+      href={site.appUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`mt-6 inline-flex w-fit items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition ${
+        light ? "bg-white/10 text-white hover:bg-white/20" : "bg-ink/5 text-ink hover:bg-ink/10"
+      }`}
+    >
+      Get started <Arrow />
+    </a>
+  );
+}
 
 export default function Services() {
   return (
     <section id="services" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
-      <div className="grid gap-5 lg:grid-cols-[.55fr_1fr] lg:items-end">
-        <p className="text-sm font-black uppercase tracking-[0.18em] text-brand-deep">Built for every delivery</p>
-        <h2 className="display-type max-w-4xl text-4xl font-black leading-[1.02] sm:text-6xl">
-          Whatever you need moved, we&apos;re already on it.
+      <div className="max-w-3xl">
+        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand-deep">Stay in, we&apos;ll go</p>
+        <h2 className="display-type mt-4 text-4xl font-extrabold leading-[1.02] sm:text-6xl">
+          Everything you&apos;d leave the house for, brought to you.
         </h2>
       </div>
-      <div className="mt-10 grid gap-4 sm:mt-14 sm:grid-cols-2 lg:grid-cols-3">
-        {services.map((s) => (
-          <article
-            key={s.title}
-            className="group flex min-h-80 flex-col rounded-[2rem] border border-ink/8 bg-white p-7 transition duration-500 hover:-translate-y-2 hover:rotate-[-.35deg] hover:shadow-xl sm:p-9"
-          >
-            <div className="mb-auto inline-flex w-fit rounded-2xl bg-brand/15 p-3 text-brand-deep transition-colors group-hover:bg-brand group-hover:text-ink">
-              {s.icon}
-            </div>
-            <h3 className="mt-12 text-2xl font-black">{s.title}</h3>
-            <p className="mt-3 font-semibold leading-relaxed text-ink/58">
-              {s.description}
-            </p>
-            <a href={site.appUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 text-sm font-black text-brand-deep">Get started <span aria-hidden="true">↗</span></a>
-          </article>
-        ))}
+
+      <div className="mt-12 grid gap-4 lg:grid-cols-3 lg:grid-rows-2">
+        <article className="relative flex min-h-[26rem] flex-col overflow-hidden rounded-[2rem] bg-brand p-8 sm:p-10 lg:col-span-2 lg:row-span-2">
+          <p className="text-sm font-semibold text-ink/60">01 · Restaurants</p>
+          <h3 className="display-type mt-3 max-w-md text-3xl font-extrabold leading-tight sm:text-5xl">
+            Your favourite kitchens, at your door.
+          </h3>
+          <p className="mt-4 max-w-sm leading-relaxed text-ink/70">
+            No queue, no traffic, no waiting at the counter. Order jollof, suya,
+            shawarma, pizza and more from kitchens across Maiduguri, hot at
+            your door in 20–45 minutes.
+          </p>
+          <CardLink />
+          <Image
+            src="/mockup-2.png"
+            alt=""
+            width={218}
+            height={451}
+            className="pointer-events-none mt-8 w-44 self-center drop-shadow-[0_24px_30px_rgba(20,19,16,.3)] sm:absolute sm:-bottom-24 sm:right-10 sm:mt-0 sm:w-56 lg:-bottom-16 lg:w-64"
+          />
+        </article>
+
+        <article className="flex flex-col rounded-[2rem] bg-ink p-8 text-white sm:p-9">
+          <ServiceIcon light>
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </ServiceIcon>
+          <p className="mt-8 text-sm font-semibold text-white/50">02 · Stores and pharmacies</p>
+          <h3 className="display-type mt-2 text-2xl font-bold">Groceries and essentials</h3>
+          <p className="mt-3 leading-relaxed text-white/60">
+            Supermarket runs, toiletries and medicine from local stores and
+            pharmacies, without leaving home.
+          </p>
+          <CardLink light />
+        </article>
+
+        <article className="flex flex-col rounded-[2rem] bg-white p-8 ring-1 ring-ink/8 sm:p-9">
+          <ServiceIcon>
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+            <path d="M3.29 7 12 12l8.71-5" />
+            <path d="M12 22V12" />
+          </ServiceIcon>
+          <p className="mt-8 text-sm font-semibold text-ink/45">03 · Packages</p>
+          <h3 className="display-type mt-2 text-2xl font-bold">Send something across town</h3>
+          <p className="mt-3 leading-relaxed text-ink/60">
+            Forgot something at home, or need a parcel dropped off? A rider
+            picks it up and delivers it the same day.
+          </p>
+          <CardLink />
+        </article>
       </div>
     </section>
+  );
+}
+
+function ServiceIcon({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
+  return (
+    <span className={`flex h-12 w-12 items-center justify-center rounded-2xl ${light ? "bg-brand text-ink" : "bg-brand-soft text-brand-deep"}`}>
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        {children}
+      </svg>
+    </span>
   );
 }

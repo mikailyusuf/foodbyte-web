@@ -1,6 +1,6 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import Stats from "@/components/Stats";
+import Marquee from "@/components/Marquee";
 import Services from "@/components/Services";
 import HowItWorks from "@/components/HowItWorks";
 import Partner from "@/components/Partner";
@@ -93,7 +93,7 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <Stats />
+        <Marquee />
         <Services />
         <HowItWorks />
         <Partner />
