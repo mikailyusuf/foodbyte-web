@@ -1,7 +1,7 @@
 # Foodbyte Website
 
 Website for [Foodbyte](https://foodbyte.ng), the on-demand delivery app for
-Maiduguri, Nigeria: order from restaurants, supermarkets and pharmacies without
+Maiduguri, Nigeria: order from restaurants and grocery stores, or send a parcel, without
 making the trip. Built with Next.js (App Router), TypeScript and Tailwind CSS.
 
 The marketing pages are static. The pages that shared links open

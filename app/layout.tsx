@@ -22,11 +22,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Foodbyte: Food and Grocery Delivery in Maiduguri",
+    default: "Foodbyte: Food, Groceries and Parcels Delivered in Maiduguri",
     template: "%s | Foodbyte",
   },
   description:
-    "Skip the trip. Order from restaurants, supermarkets and pharmacies in Maiduguri and get it delivered to your door. Get the Foodbyte app on iPhone or Android.",
+    "Skip the trip. Order from restaurants and grocery stores in Maiduguri, or send a parcel, and get it delivered to your door. Get the Foodbyte app on iPhone or Android.",
   keywords: [
     "food delivery Maiduguri",
     "order food online Maiduguri",
@@ -38,20 +38,22 @@ export const metadata: Metadata = {
     "last-mile logistics Nigeria",
     "grocery delivery Maiduguri",
     "food delivery app Maiduguri",
+    "supermarket delivery Maiduguri",
+    "parcel delivery Maiduguri",
   ],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: site.url,
     siteName: site.name,
-    title: "Foodbyte: Food and Grocery Delivery in Maiduguri",
+    title: "Foodbyte: Food, Groceries and Parcels Delivered in Maiduguri",
     description:
       "Order from restaurants and stores in Maiduguri and get it delivered to your door. Get the Foodbyte app on iPhone and Android.",
     locale: "en_NG",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Foodbyte: Food and Grocery Delivery in Maiduguri",
+    title: "Foodbyte: Food, Groceries and Parcels Delivered in Maiduguri",
     description:
       "Order from restaurants and stores in Maiduguri and get it delivered to your door. Get the Foodbyte app on iPhone and Android.",
   },

@@ -1,15 +1,16 @@
 const items = [
   "Jollof rice",
+  "Fresh vegetables",
   "Suya",
+  "Dairy & eggs",
   "Shawarma",
+  "Fruits",
   "Pizza",
-  "Groceries",
-  "Pharmacy",
-  "Toiletries",
+  "Rice & pantry",
   "Breakfast",
-  "Parcels",
-  "Grills",
+  "Meat & poultry",
   "Drinks",
+  "Parcels",
 ];
 
 /** A moving strip of what people order, between the hero and the services. */

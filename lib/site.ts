@@ -7,7 +7,7 @@ export const site = {
   phoneDisplay: "0913 338 9120",
   tagline: "Restaurants and stores in Maiduguri, delivered to your door",
   description:
-    "Foodbyte is an on-demand delivery app for Maiduguri, Nigeria. Order from restaurants, supermarkets and pharmacies and a rider brings it to your door, so you never have to make the trip. Send packages across the city too.",
+    "Foodbyte is an on-demand delivery app for Maiduguri, Nigeria. Order from restaurants and grocery stores and a rider brings it to your door, so you never have to make the trip. Send packages across the city too.",
   appStoreUrl: "https://apps.apple.com/ng/app/foodbyte/id6747685892",
   appStoreId: "6747685892",
   playStoreUrl:
@@ -49,7 +49,12 @@ export const faqs = [
   {
     question: "Where does Foodbyte deliver?",
     answer:
-      "Foodbyte currently delivers across Maiduguri, Borno State, Nigeria — with more Nigerian cities coming soon. We deliver food from local vendors as well as packages and parcels city-wide.",
+      "Foodbyte currently delivers across Maiduguri, Borno State, Nigeria — with more Nigerian cities coming soon. We deliver from restaurants and grocery stores, and carry parcels across the city.",
+  },
+  {
+    question: "Can I order groceries?",
+    answer:
+      "Yes. Alongside restaurants, Foodbyte has grocery stores and supermarkets in Maiduguri. Add your groceries and household essentials to your cart and a rider brings them to your door.",
   },
   {
     question: "How can I pay for my order?",
@@ -64,11 +69,11 @@ export const faqs = [
   {
     question: "How do I become a Foodbyte vendor?",
     answer:
-      "Restaurants, supermarkets, pharmacies and other businesses in Maiduguri can join Foodbyte and reach thousands of new customers. Email info@foodbyte.ng or message us on WhatsApp and our team will onboard you.",
+      "Restaurants, supermarkets, grocery stores and other businesses in Maiduguri can join Foodbyte and reach thousands of new customers. Email info@foodbyte.ng or message us on WhatsApp and our team will onboard you.",
   },
   {
-    question: "Can Foodbyte deliver packages, not just food?",
+    question: "Can Foodbyte deliver parcels, not just food and groceries?",
     answer:
-      "Absolutely. Beyond food delivery, Foodbyte offers package dispatch and last-mile logistics for individuals and businesses — on-demand or scheduled.",
+      "Yes. Send a parcel from the app: a rider picks it up and delivers it across Maiduguri, on demand or at a time you choose.",
   },
 ] as const;

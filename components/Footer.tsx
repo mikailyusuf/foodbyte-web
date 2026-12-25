@@ -25,7 +25,7 @@ export default function Footer() {
           <div>
             <Image src="/logo-white.png" alt="Foodbyte" width={800} height={261} className="h-9 w-auto" />
             <p className="mt-5 max-w-sm leading-relaxed text-white/50">
-              Restaurants, stores and pharmacies in Maiduguri, delivered to
+              Restaurants, grocery stores and parcels in Maiduguri, delivered to
               your door. Skip the trip.
             </p>
           </div>

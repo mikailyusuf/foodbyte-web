@@ -57,7 +57,7 @@ const localBusinessLd = {
 const mobileAppLd = {
   "@context": "https://schema.org",
   "@type": "MobileApplication",
-  name: `${site.name} — Food Delivery`,
+  name: `${site.name}: food, groceries and parcels delivered`,
   operatingSystem: "iOS, Android",
   applicationCategory: "FoodApplication",
   description: site.description,

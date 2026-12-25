@@ -9,7 +9,7 @@ export default async function Image({ params }: { params: Promise<{ vendorId: st
   const { vendorId } = await params;
   const vendor = await getVendor(decodeURIComponent(vendorId)).catch(() => null);
   if (!vendor) {
-    return linkPreview({ title: "Food delivered in Maiduguri", subtitle: "Restaurants and stores, brought to your door." });
+    return linkPreview({ title: "Delivered in Maiduguri", subtitle: "Restaurants and grocery stores, brought to your door." });
   }
   // A dish photo fills the card better than a small square logo.
   const dishes = await getVendorDishes(vendor.id).catch(() => []);

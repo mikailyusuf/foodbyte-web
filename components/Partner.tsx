@@ -5,7 +5,7 @@ const partners = [
   {
     title: "Become a Vendor",
     description:
-      "Own a restaurant, supermarket or pharmacy in Maiduguri? List your business on Foodbyte and reach thousands of hungry customers — we handle the delivery.",
+      "Own a restaurant, supermarket or grocery store in Maiduguri? List your business on Foodbyte and reach thousands of customers. We handle the delivery.",
     perks: ["Free onboarding", "New customers every day", "We deliver for you"],
     mailSubject: "Vendor partnership with Foodbyte",
     whatsappMessage:

@@ -60,11 +60,11 @@ export default function Services() {
             <path d="M3 6h18" />
             <path d="M16 10a4 4 0 0 1-8 0" />
           </ServiceIcon>
-          <p className="mt-8 text-sm font-semibold text-white/50">02 · Stores and pharmacies</p>
+          <p className="mt-8 text-sm font-semibold text-white/50">02 · Grocery stores</p>
           <h3 className="display-type mt-2 text-2xl font-bold">Groceries and essentials</h3>
           <p className="mt-3 leading-relaxed text-white/60">
-            Supermarket runs, toiletries and medicine from local stores and
-            pharmacies, without leaving home.
+            Fruit and veg, dairy and eggs, meat, rice and pantry staples from
+            supermarkets near you, without the market run.
           </p>
           <CardLink light />
         </Reveal>

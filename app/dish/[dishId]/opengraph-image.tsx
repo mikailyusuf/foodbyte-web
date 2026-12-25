@@ -9,7 +9,7 @@ export default async function Image({ params }: { params: Promise<{ dishId: stri
   const { dishId } = await params;
   const dish = await getDish(dishId).catch(() => null);
   if (!dish) {
-    return linkPreview({ title: "Food delivered in Maiduguri", subtitle: "Restaurants and stores, brought to your door." });
+    return linkPreview({ title: "Delivered in Maiduguri", subtitle: "Restaurants and grocery stores, brought to your door." });
   }
   return linkPreview({
     photoUrl: dish.image_urls[0],

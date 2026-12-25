@@ -54,7 +54,7 @@ export default function AboutPage() {
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/70">
               Foodbyte Foods and Deliveries Ltd runs an on-demand
               delivery app for Maiduguri, Nigeria. You order from restaurants,
-              supermarkets and pharmacies, and a Foodbyte rider brings it to
+              grocery stores, and a Foodbyte rider brings it to
               your door, so you don&apos;t have to make the trip.
             </p>
           </div>
@@ -71,7 +71,7 @@ export default function AboutPage() {
             Foodbyte started with a straightforward goal: make it effortless
             for people in Maiduguri to get the food and everyday items they
             need, delivered fast and tracked in real time. Today, Foodbyte
-            connects local restaurants, supermarkets and pharmacies with
+            connects local restaurants and grocery stores with
             thousands of customers, while giving riders flexible work and
             people a way to send packages across town.
           </p>

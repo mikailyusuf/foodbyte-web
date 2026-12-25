@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 
 const steps = [
-  { label: "Order confirmed", detail: "The restaurant has it" },
-  { label: "Being prepared", detail: "Your food is on the fire" },
+  { label: "Order confirmed", detail: "The store has your order" },
+  { label: "Being prepared", detail: "Packing it up for you" },
   { label: "Rider picked it up", detail: "Heading your way" },
   { label: "Arriving now", detail: "Your rider is outside" },
 ];

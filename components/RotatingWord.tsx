@@ -3,11 +3,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 /**
- * Cycles through words in place: the current word slides up and out while the
+ * Cycles through words (or short lines) in place: the current word slides up and out while the
  * next rises in, and the box eases to the new word's width so the line closes
  * up around it.
  */
-export default function RotatingWord({ words, interval = 2200, className = "" }: { words: string[]; interval?: number; className?: string }) {
+export default function RotatingWord({ words, interval = 2200, className = "" }: { words: React.ReactNode[]; interval?: number; className?: string }) {
   const [index, setIndex] = useState(0);
   const [width, setWidth] = useState<number | null>(null);
   const refs = useRef<(HTMLSpanElement | null)[]>([]);
@@ -40,7 +40,7 @@ export default function RotatingWord({ words, interval = 2200, className = "" }:
         const state = i === index ? "current" : i === (index - 1 + words.length) % words.length ? "leaving" : "waiting";
         return (
           <span
-            key={word}
+            key={i}
             ref={(el) => {
               refs.current[i] = el;
             }}

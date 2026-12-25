@@ -4,7 +4,7 @@ const steps = [
   {
     title: "Pick a place",
     description:
-      "Open Foodbyte and browse restaurants, supermarkets and pharmacies near you.",
+      "Open Foodbyte and browse restaurants and grocery stores near you.",
   },
   {
     title: "Place your order",

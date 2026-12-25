@@ -3,7 +3,17 @@ import StoreBadges from "./StoreBadges";
 import OrderStatus from "./OrderStatus";
 import RotatingWord from "./RotatingWord";
 
-const cravings = ["jollof?", "suya?", "shawarma?", "kilishi?", "masa?", "pizza?"];
+// Food and grocery lines take turns: the restaurants and the stores.
+const lines: [string, string][] = [
+  ["Craving", "jollof?"],
+  ["Need", "groceries?"],
+  ["Craving", "suya?"],
+  ["Out of", "milk?"],
+  ["Craving", "shawarma?"],
+  ["Need", "fresh veg?"],
+  ["Craving", "kilishi?"],
+  ["Out of", "rice?"],
+];
 
 export default function Hero() {
   return (
@@ -20,9 +30,17 @@ export default function Hero() {
         </p>
 
         <h1 className="display-type hero-rise hero-rise-delay-1 mt-7 font-extrabold">
-          <span className="sr-only">Craving something? Stay put. We&apos;ll bring it.</span>
+          <span className="sr-only">Craving jollof? Need groceries? Stay put. We&apos;ll bring it.</span>
           <span aria-hidden="true" className="block text-[3.4rem] leading-[0.95] min-[420px]:text-7xl sm:text-8xl lg:text-[6.6rem] xl:text-[7.4rem]">
-            Craving <RotatingWord words={cravings} className="text-brand" />
+            <RotatingWord
+              words={lines.map(([lead, item]) => (
+                // Two lines on phones, one line from small tablets up.
+                <span key={item} className="flex flex-col items-center sm:block">
+                  <span>{lead} </span>
+                  <span className="text-brand">{item}</span>
+                </span>
+              ))}
+            />
           </span>
           <span aria-hidden="true" className="mt-4 block text-[1.9rem] leading-none text-white/85 min-[420px]:text-4xl sm:text-5xl">
             Stay put. We&apos;ll bring it.
@@ -66,7 +84,7 @@ export default function Hero() {
         </div>
 
         <div className="pop-in pop-in-later absolute bottom-24 right-2 z-20 hidden rounded-full bg-brand px-5 py-3 text-sm font-bold text-ink shadow-2xl md:block lg:-right-4">
-          Restaurants · Groceries · Pharmacies
+          Restaurants · Groceries · Parcels
         </div>
       </div>
     </section>
