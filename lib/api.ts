@@ -38,6 +38,8 @@ export type DishVendor = {
   is_open?: boolean;
 };
 
+type WeeklyHours = Record<string, { is_open: boolean; open: string; close: string }>;
+
 export type Vendor = {
   id: string;
   name: string;
@@ -46,7 +48,8 @@ export type Vendor = {
   address: string | null;
   is_active: boolean;
   is_blocked: boolean;
-  opening_hours: Record<string, { is_open: boolean; open: string; close: string }> | null;
+  /** An object, or the same as a JSON string (what the vendor endpoint sends for the app). */
+  opening_hours: WeeklyHours | string | null;
 };
 
 /** Not found, or hidden (inactive or blocked): the page says it isn't available. */
@@ -115,7 +118,8 @@ export function formatNaira(amount: number): string {
 }
 
 /** Whether the vendor is open now, by its weekly hours in Lagos time. */
-export function isOpenNow(hours: Vendor["opening_hours"], now = new Date()): boolean | null {
+export function isOpenNow(raw: Vendor["opening_hours"], now = new Date()): boolean | null {
+  const hours = parseHours(raw);
   if (!hours) return null;
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Africa/Lagos",
@@ -132,4 +136,15 @@ export function isOpenNow(hours: Vendor["opening_hours"], now = new Date()): boo
   return today.close > today.open
     ? time >= today.open && time < today.close
     : time >= today.open || time < today.close;
+}
+
+function parseHours(raw: Vendor["opening_hours"]): WeeklyHours | null {
+  if (!raw) return null;
+  if (typeof raw !== "string") return raw;
+  try {
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? (parsed as WeeklyHours) : null;
+  } catch {
+    return null;
+  }
 }
