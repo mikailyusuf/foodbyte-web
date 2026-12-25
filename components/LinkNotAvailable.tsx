@@ -2,11 +2,13 @@ import Link from "next/link";
 import Header from "./Header";
 import Footer from "./Footer";
 import StoreBadges from "./StoreBadges";
+import TrackView from "./TrackView";
 
 /** Shown when a shared link points at something that's gone, or a page that doesn't exist. */
 export default function LinkNotAvailable({ title, text }: { title: string; text: string }) {
   return (
     <>
+      <TrackView event="link_not_available" />
       <Header />
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center px-5 py-24 text-center sm:py-32">
         <span className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-soft text-brand-deep">

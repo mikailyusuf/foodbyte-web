@@ -27,7 +27,9 @@ function StoreButton({
   overline,
   icon,
   tone,
+  store,
 }: {
+  store: "app_store" | "google_play";
   href: string;
   label: string;
   overline: string;
@@ -43,6 +45,8 @@ function StoreButton({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
+      data-track="store_button_clicked"
+      data-track-store={store}
       className={`${colours} shine flex h-14 min-w-[10.5rem] flex-1 items-center gap-3 rounded-2xl px-4 transition hover:-translate-y-0.5 sm:flex-none`}
     >
       {icon}
@@ -61,6 +65,7 @@ export default function StoreBadges({ tone = "dark" }: { tone?: Tone }) {
   return (
     <div className="flex flex-wrap gap-3">
       <StoreButton
+        store="app_store"
         href={site.appStoreUrl}
         overline="Download on the"
         label="App Store"
@@ -68,6 +73,7 @@ export default function StoreBadges({ tone = "dark" }: { tone?: Tone }) {
         tone={tone}
       />
       <StoreButton
+        store="google_play"
         href={site.playStoreUrl}
         overline="Get it on"
         label="Google Play"
