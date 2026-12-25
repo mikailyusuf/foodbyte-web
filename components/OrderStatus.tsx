@@ -10,7 +10,7 @@ const steps = [
 ];
 
 /** The hero's order card, stepping through a delivery on a loop. */
-export default function OrderStatus() {
+export default function OrderStatus({ tone = "dark" }: { tone?: "dark" | "light" }) {
   const [step, setStep] = useState(0);
 
   useEffect(() => {
@@ -21,7 +21,7 @@ export default function OrderStatus() {
 
   const current = steps[step];
   return (
-    <div className="w-60 rounded-2xl bg-ink p-4 text-white shadow-2xl sm:w-64" aria-hidden="true">
+    <div className={`w-60 rounded-2xl p-4 shadow-2xl sm:w-64 ${tone === "dark" ? "bg-ink text-white" : "bg-white text-ink"}`} aria-hidden="true">
       <div className="flex items-center gap-3">
         <span className="status-signal flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand text-ink">
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -30,12 +30,12 @@ export default function OrderStatus() {
         </span>
         <div key={step} className="status-swap min-w-0">
           <p className="truncate text-sm font-bold sm:text-base">{current.label}</p>
-          <p className="truncate text-xs text-white/55">{current.detail}</p>
+          <p className={`truncate text-xs ${tone === "dark" ? "text-white/55" : "text-ink/55"}`}>{current.detail}</p>
         </div>
       </div>
       <div className="mt-4 grid grid-cols-4 gap-1.5">
         {steps.map((s, i) => (
-          <span key={s.label} className="h-1.5 overflow-hidden rounded-full bg-white/15">
+          <span key={s.label} className={`h-1.5 overflow-hidden rounded-full ${tone === "dark" ? "bg-white/15" : "bg-ink/10"}`}>
             <span
               className="block h-full rounded-full bg-brand transition-[width] duration-700 ease-out"
               style={{ width: i <= step ? "100%" : "0%" }}

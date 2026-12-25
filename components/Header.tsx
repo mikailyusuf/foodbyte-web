@@ -18,7 +18,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 px-3 pt-3 sm:px-5">
-      <div className="mx-auto max-w-7xl rounded-full border border-ink/8 bg-white/80 shadow-[0_8px_30px_rgba(20,19,16,0.06)] backdrop-blur-xl">
+      <div className="mx-auto max-w-7xl rounded-full border border-ink/8 bg-white/95 shadow-[0_8px_30px_rgba(20,19,16,0.12)] backdrop-blur-xl">
         <div className="flex h-16 items-center justify-between pl-5 pr-2 sm:pl-6">
           <Link href="/" aria-label="Foodbyte home" onClick={() => setOpen(false)}>
             <Image

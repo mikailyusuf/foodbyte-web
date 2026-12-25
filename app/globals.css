@@ -161,3 +161,62 @@ a {
   .status-swap, .draw-in { animation: none; }
   .shine::after { display: none; }
 }
+
+/* ---------- Hero ---------- */
+
+.hero-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, .09) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 40%, transparent 100%);
+}
+
+@keyframes blob-drift-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(90px, 50px) scale(1.15); }
+}
+@keyframes blob-drift-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-80px, -60px) scale(1.1); }
+}
+.blob-a { animation: blob-drift-a 14s ease-in-out infinite; }
+.blob-b { animation: blob-drift-b 17s ease-in-out infinite; }
+
+/* A slowly turning ring of warm light behind the phones. */
+@keyframes spin { to { transform: translateX(-50%) rotate(360deg); } }
+.halo {
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(255, 173, 10, .55) 70deg, transparent 150deg, rgba(255, 106, 0, .4) 240deg, transparent 320deg);
+  filter: blur(60px);
+  animation: spin 12s linear infinite;
+}
+
+/* The changing word in the headline. */
+.rotating-word {
+  opacity: 0;
+  transform: translateY(70%);
+  filter: blur(8px);
+  transition: opacity .55s ease, transform .65s cubic-bezier(.2, .8, .2, 1), filter .55s ease;
+}
+.rotating-word.is-current { opacity: 1; transform: none; filter: none; }
+.rotating-word.is-leaving { opacity: 0; transform: translateY(-70%); filter: blur(8px); }
+
+/* Phones rise from below, then the side ones fan out. */
+@keyframes phone-center { from { opacity: 0; transform: translateX(-50%) translateY(140px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+@keyframes phone-left { from { opacity: 0; transform: translateX(-50%) translateY(160px) rotate(0); } to { opacity: 1; transform: translateX(-118%) translateY(-6%) rotate(-11deg); } }
+@keyframes phone-right { from { opacity: 0; transform: translateX(-50%) translateY(160px) rotate(0); } to { opacity: 1; transform: translateX(18%) translateY(-6%) rotate(11deg); } }
+.phone-in-center { animation: phone-center 1s cubic-bezier(.2, .8, .2, 1) .35s both; }
+.phone-in-left { animation: phone-left 1.2s cubic-bezier(.2, .8, .2, 1) .55s both; }
+.phone-in-right { animation: phone-right 1.2s cubic-bezier(.2, .8, .2, 1) .55s both; }
+
+@keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+.float-y { animation: float-y 6s ease-in-out infinite; }
+.float-delay { animation-delay: -2s; }
+.float-delay-2 { animation-delay: -4s; }
+.pop-in-later { animation-delay: .95s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .blob-a, .blob-b, .halo, .float-y { animation: none; }
+  .phone-in-center { animation: none; transform: translateX(-50%); }
+  .phone-in-left { animation: none; transform: translateX(-118%) translateY(-6%) rotate(-11deg); }
+  .phone-in-right { animation: none; transform: translateX(18%) translateY(-6%) rotate(11deg); }
+  .rotating-word { transition: none; filter: none; }
+}

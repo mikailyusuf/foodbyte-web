@@ -16,12 +16,12 @@ const items = [
 export default function Marquee() {
   const row = [...items, ...items];
   return (
-    <section aria-label="What you can order" className="overflow-hidden border-y border-ink/10 bg-ink py-5 text-white">
+    <section aria-label="What you can order" className="overflow-hidden bg-brand py-5 text-ink">
       <div className="marquee-track flex w-max gap-10 whitespace-nowrap">
         {row.map((item, i) => (
           <span key={i} aria-hidden={i >= items.length} className="display-type flex items-center gap-10 text-2xl font-semibold sm:text-3xl">
             {item}
-            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-brand" />
+            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-ink" />
           </span>
         ))}
       </div>
