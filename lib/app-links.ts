@@ -4,8 +4,10 @@ import { site } from "@/lib/site";
  * The files Android and iOS fetch to let the Foodbyte app open
  * foodbyte.ng/dish/... and foodbyte.ng/vendor/... links (App Links and
  * Universal Links). Each host (foodbyte.ng and www.foodbyte.ng) must serve
- * them itself, with no redirect.
+ * them itself, with no redirect. ..
  */
+
+
 
 /** The link paths the app opens. Everything else stays on the website. */
 export const appLinkPaths = ["/dish/*", "/vendor/*"];
