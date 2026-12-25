@@ -99,3 +99,65 @@ a {
   .marquee-track,
   .status-signal { animation: none; }
 }
+
+/* Scroll reveal: hidden only when scripts run, so content never goes missing. */
+@media (scripting: enabled) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1);
+  }
+  .reveal.is-shown {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes status-swap {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.status-swap { animation: status-swap .45s cubic-bezier(.2, .7, .2, 1) both; }
+
+/* The highlight under "delivered." draws in from the left. */
+@keyframes draw-in {
+  from { transform: scaleX(0) rotate(-1deg); }
+  to { transform: scaleX(1) rotate(-1deg); }
+}
+.draw-in {
+  transform-origin: left center;
+  animation: draw-in .9s cubic-bezier(.65, 0, .35, 1) .55s both;
+}
+
+/* A light sweep across primary buttons on hover. */
+.shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform .7s ease;
+}
+.shine:hover::after { transform: translateX(120%); }
+
+/* Phones in a device frame. */
+.device {
+  border-radius: 2.4rem;
+  border: 7px solid #141310;
+  background: #141310;
+  box-shadow: 0 30px 60px -20px rgba(20, 19, 16, .45), inset 0 0 0 1px rgba(255, 255, 255, .08);
+  overflow: hidden;
+}
+.device img { border-radius: 1.9rem; display: block; width: 100%; height: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal.is-shown { opacity: 1; transform: none; transition: none; }
+  .status-swap, .draw-in { animation: none; }
+  .shine::after { display: none; }
+}

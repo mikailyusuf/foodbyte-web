@@ -31,13 +31,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = `${site.url}${path}`;
   const title = `${vendor.name}: order on Foodbyte`;
   const description = `Order from ${vendor.name}${vendor.address ? `, ${vendor.address}` : ""}. Delivered to your door with Foodbyte.`;
-  const image = vendor.logo_url;
   return {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { type: "website", url, title, description, siteName: site.name, ...(image && { images: [{ url: image, alt: vendor.name }] }) },
-    twitter: { card: "summary", title, description, ...(image && { images: [image] }) },
+    // The preview picture comes from opengraph-image.tsx next to this page.
+    openGraph: { type: "website", url, title, description, siteName: site.name },
+    twitter: { card: "summary_large_image", title, description },
     itunes: { appId: site.appStoreId, appArgument: url },
   };
 }
@@ -76,7 +76,7 @@ export default async function VendorPage({ params }: Props) {
 
           <GetTheApp
             title={`Order from ${vendor.name}`}
-            text="Get the Foodbyte app to see the full menu, pay online or on delivery, and follow your rider live."
+            text="Get the Foodbyte app to see the full menu, pay securely in the app and follow your rider live."
           />
         </div>
 

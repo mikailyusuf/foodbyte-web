@@ -1,4 +1,5 @@
 import { faqs, mailtoLink, site } from "@/lib/site";
+import Reveal from "./Reveal";
 
 export default function FAQ() {
   return (
@@ -18,8 +19,9 @@ export default function FAQ() {
           </p>
         </div>
         <div className="space-y-3">
-          {faqs.map((faq) => (
-            <details key={faq.question} className="group rounded-3xl bg-white px-6 py-5 ring-1 ring-ink/8 open:pb-6 sm:px-7">
+          {faqs.map((faq, i) => (
+            <Reveal key={faq.question} delay={i * 70}>
+            <details className="group rounded-3xl bg-white px-6 py-5 ring-1 ring-ink/8 open:pb-6 sm:px-7">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold sm:text-lg [&::-webkit-details-marker]:hidden">
                 {faq.question}
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream transition group-open:rotate-45 group-open:bg-brand">
@@ -30,6 +32,7 @@ export default function FAQ() {
               </summary>
               <p className="mt-3 pr-10 leading-relaxed text-ink/65">{faq.answer}</p>
             </details>
+            </Reveal>
           ))}
         </div>
       </div>

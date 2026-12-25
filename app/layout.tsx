@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: "%s | Foodbyte",
   },
   description:
-    "Skip the trip. Order from restaurants, supermarkets and pharmacies in Maiduguri and get it delivered to your door in 20–45 minutes. Get the Foodbyte app on iPhone or Android.",
+    "Skip the trip. Order from restaurants, supermarkets and pharmacies in Maiduguri and get it delivered to your door. Get the Foodbyte app on iPhone or Android.",
   keywords: [
     "food delivery Maiduguri",
     "order food online Maiduguri",

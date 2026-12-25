@@ -43,7 +43,7 @@ function StoreButton({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`${colours} flex h-14 min-w-[10.5rem] flex-1 items-center gap-3 rounded-2xl px-4 transition hover:-translate-y-0.5 sm:flex-none`}
+      className={`${colours} shine flex h-14 min-w-[10.5rem] flex-1 items-center gap-3 rounded-2xl px-4 transition hover:-translate-y-0.5 sm:flex-none`}
     >
       {icon}
       <span className="text-left leading-tight">

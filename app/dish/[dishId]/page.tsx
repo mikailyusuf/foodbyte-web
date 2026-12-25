@@ -28,13 +28,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = dish.vendor ? `${dish.name} from ${dish.vendor.name}` : dish.name;
   const description =
     dish.description?.trim() || `Order ${dish.name} for ${formatNaira(dish.final_price)} on Foodbyte, delivered in Maiduguri.`;
-  const image = dish.image_urls[0];
   return {
     title,
     description,
     alternates: { canonical: `/dish/${dish.id}` },
-    openGraph: { type: "website", url, title, description, siteName: site.name, ...(image && { images: [{ url: image, alt: dish.name }] }) },
-    twitter: { card: image ? "summary_large_image" : "summary", title, description, ...(image && { images: [image] }) },
+    // The preview picture comes from opengraph-image.tsx next to this page.
+    openGraph: { type: "website", url, title, description, siteName: site.name },
+    twitter: { card: "summary_large_image", title, description },
     itunes: { appId: site.appStoreId, appArgument: url },
   };
 }
@@ -106,7 +106,7 @@ export default async function DishPage({ params }: Props) {
             <div className="mt-10">
               <GetTheApp
                 title="Order this on Foodbyte"
-                text="Get the app to add it to your cart, pay online or on delivery, and follow your rider live."
+                text="Get the app to add it to your cart, pay securely in the app and follow your rider live."
               />
             </div>
           </div>

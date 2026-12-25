@@ -52,14 +52,9 @@ export const faqs = [
       "Foodbyte currently delivers across Maiduguri, Borno State, Nigeria — with more Nigerian cities coming soon. We deliver food from local vendors as well as packages and parcels city-wide.",
   },
   {
-    question: "How long does delivery take?",
-    answer:
-      "Most food orders arrive within 20–45 minutes, depending on the vendor's preparation time and your location. Package dispatch and scheduled deliveries run on the time you choose.",
-  },
-  {
     question: "How can I pay for my order?",
     answer:
-      "You can pay online securely in the app, or choose cash on delivery — whichever is easier for you.",
+      "All payments are made securely in the Foodbyte app when you place your order, so there's no cash to hand over at the door.",
   },
   {
     question: "Can I track my order?",

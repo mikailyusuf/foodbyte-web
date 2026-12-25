@@ -1,11 +1,11 @@
-import Image from "next/image";
+import Phone from "./Phone";
 import StoreBadges from "./StoreBadges";
-import { site } from "@/lib/site";
+import OrderStatus from "./OrderStatus";
 
 const highlights = [
-  { value: "20–45 min", label: "Typical food delivery" },
+  { value: "City-wide", label: "Across Maiduguri" },
   { value: "Live", label: "Rider tracking" },
-  { value: "Cash, card", label: "Pay your way" },
+  { value: "In-app", label: "Secure payment" },
 ];
 
 export default function Hero() {
@@ -23,7 +23,7 @@ export default function Hero() {
               <span className="relative z-10">delivered.</span>
               <span
                 aria-hidden="true"
-                className="absolute inset-x-[-0.08em] bottom-[0.08em] z-0 h-[0.32em] -rotate-1 rounded-full bg-brand"
+                className="draw-in absolute inset-x-[-0.08em] bottom-[0.08em] z-0 h-[0.32em] rounded-full bg-brand"
               />
             </span>
           </h1>
@@ -51,38 +51,26 @@ export default function Hero() {
         <div className="relative">
           <div className="dot-grid relative mx-auto flex aspect-[4/4.3] max-w-[34rem] items-center justify-center overflow-hidden rounded-[2.5rem] bg-brand">
             <div aria-hidden="true" className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/25 blur-2xl" />
-            <Image
-              src="/mockup-3.png"
-              alt="Foodbyte welcome screen showing a local meal"
-              width={316}
-              height={475}
-              className="float-phone-left absolute left-[-4%] top-[18%] w-[40%] drop-shadow-[0_24px_28px_rgba(20,19,16,.25)]"
+            <Phone
+              src="/app/vendor.webp"
+              alt="A restaurant's page and menu in the Foodbyte app"
+              className="float-phone-left absolute left-[4%] top-[16%] w-[38%] opacity-95"
             />
-            <Image
-              src="/mockup-2.png"
-              alt={`${site.name} app home screen showing restaurants and dishes in Maiduguri`}
-              width={218}
-              height={451}
-              loading="eager"
-              className="float-phone relative z-10 ml-[18%] w-[46%] drop-shadow-[0_32px_35px_rgba(20,19,16,.35)]"
+            <Phone
+              src="/app/home.webp"
+              alt="The Foodbyte app home screen: nearby restaurants and grocery stores in Maiduguri"
+              eager
+              className="float-phone relative z-10 ml-[22%] w-[44%]"
             />
           </div>
 
-          <div className="pop-in absolute -left-1 top-10 z-20 rounded-2xl bg-white px-4 py-3 shadow-xl sm:left-2 lg:-left-8">
-            <p className="text-[.65rem] font-semibold uppercase tracking-wider text-ink/45">Average arrival</p>
-            <p className="display-type mt-0.5 text-xl font-bold">28 mins</p>
+          <div className="pop-in pop-in-late absolute -left-1 bottom-10 z-20 rounded-2xl bg-white px-4 py-3 shadow-xl sm:left-2 lg:-left-10">
+            <p className="text-[.65rem] font-semibold uppercase tracking-wider text-ink/45">Order from</p>
+            <p className="display-type mt-0.5 text-base font-bold sm:text-lg">Restaurants · Stores · Pharmacies</p>
           </div>
 
-          <div className="pop-in pop-in-late absolute -right-1 bottom-10 z-20 flex items-center gap-3 rounded-2xl bg-ink p-3.5 pr-5 text-white shadow-2xl sm:right-2 lg:-right-6">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand text-ink">
-              <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M20 6L9 17l-5-5" />
-              </svg>
-            </span>
-            <div>
-              <p className="text-xs text-white/55">Order status</p>
-              <p className="text-sm font-bold sm:text-base">Rider is on the way</p>
-            </div>
+          <div className="pop-in absolute -right-1 top-6 z-20 sm:right-2 lg:-right-2">
+            <OrderStatus />
           </div>
         </div>
       </div>

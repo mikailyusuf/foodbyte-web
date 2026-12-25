@@ -1,4 +1,5 @@
 import { mailtoLink, whatsappLink } from "@/lib/site";
+import Reveal from "./Reveal";
 
 const partners = [
   {
@@ -44,9 +45,11 @@ export default function Partner() {
       </div>
       <div className="mt-12 grid gap-4 md:grid-cols-2">
         {partners.map((p, i) => (
-          <article
+          <Reveal
+            as="article"
             key={p.title}
-            className={`flex flex-col rounded-[2rem] p-8 sm:p-10 ${i === 0 ? "bg-brand-soft" : "bg-white ring-1 ring-ink/8"}`}
+            delay={i * 140}
+            className={`flex flex-col rounded-[2rem] p-8 transition-transform duration-500 hover:-translate-y-1 sm:p-10 ${i === 0 ? "bg-brand-soft" : "bg-white ring-1 ring-ink/8"}`}
           >
             <h3 className="display-type text-3xl font-extrabold">{p.title}</h3>
             <p className="mt-4 leading-relaxed text-ink/65">{p.description}</p>
@@ -74,7 +77,7 @@ export default function Partner() {
                 WhatsApp
               </a>
             </div>
-          </article>
+          </Reveal>
         ))}
       </div>
     </section>

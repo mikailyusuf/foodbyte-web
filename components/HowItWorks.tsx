@@ -1,3 +1,5 @@
+import Reveal from "./Reveal";
+
 const steps = [
   {
     title: "Pick a place",
@@ -7,7 +9,7 @@ const steps = [
   {
     title: "Place your order",
     description:
-      "Add what you want to your cart, then pay online or choose cash on delivery.",
+      "Add what you want to your cart and pay securely in the app.",
   },
   {
     title: "Track in real time",
@@ -17,7 +19,7 @@ const steps = [
   {
     title: "Delivered to your door",
     description:
-      "Get your order in as little as 20 minutes. Rate your experience and reorder in a tap.",
+      "Your rider hands it over at your door. Rate your experience and reorder in a tap.",
   },
 ];
 
@@ -38,16 +40,18 @@ export default function HowItWorks() {
           </div>
           <ol className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, i) => (
-              <li
+              <Reveal
+                as="li"
                 key={step.title}
+                delay={i * 110}
                 className="group rounded-3xl bg-white/[0.04] p-7 ring-1 ring-white/10 transition hover:bg-white/[0.07]"
               >
-                <span className="display-type flex h-11 w-11 items-center justify-center rounded-full bg-brand text-lg font-bold text-ink">
+                <span className="display-type flex h-11 w-11 items-center justify-center rounded-full bg-brand text-lg font-bold text-ink transition-transform duration-500 group-hover:scale-110">
                   {i + 1}
                 </span>
                 <h3 className="display-type mt-10 text-xl font-bold">{step.title}</h3>
                 <p className="mt-3 leading-relaxed text-white/55">{step.description}</p>
-              </li>
+              </Reveal>
             ))}
           </ol>
         </div>

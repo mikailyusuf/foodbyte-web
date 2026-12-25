@@ -22,6 +22,8 @@ npm run lint
 - `lib/site.ts` — **all site content constants**: store links, email, address,
   WhatsApp number, social URLs, FAQ copy. Edit here first.
 - `components/` — one file per page section (Header, Hero, Services, …).
+- `public/app/` — the app screenshots shown in phone frames (captured from the
+  Android app with a clean status bar, 600 px wide WebP).
 - `app/layout.tsx` — SEO metadata (title, description, Open Graph, robots).
 - `app/page.tsx` — section order + JSON-LD structured data
   (Organization, LocalBusiness, MobileApplication, FAQPage).
@@ -37,6 +39,10 @@ npm run lint
   and Google Play buttons. A dish or vendor that's gone or hidden gets a
   "not available" page (HTTP 404). Data comes from `lib/api.ts` and refreshes
   every five minutes.
+- Link previews: each dish and restaurant link gets its own preview card
+  (photo, name, price or address, Foodbyte logo) for WhatsApp, X, Facebook and
+  iMessage, from `opengraph-image.tsx` next to each page, drawn by `lib/og.tsx`
+  with the fonts in `assets/fonts/`.
 - `app/.well-known/assetlinks.json` (Android) and
   `app/.well-known/apple-app-site-association` (iOS) — built from
   `lib/app-links.ts`. They cover `/dish/*` and `/vendor/*` only.

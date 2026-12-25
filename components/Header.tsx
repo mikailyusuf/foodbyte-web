@@ -48,7 +48,7 @@ export default function Header() {
               href={site.appUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden rounded-full bg-brand px-5 py-3 text-sm font-bold text-ink transition hover:bg-brand-dark sm:block"
+              className="shine hidden rounded-full bg-brand px-5 py-3 text-sm font-bold text-ink transition hover:bg-brand-dark sm:block"
             >
               Get the app
             </a>
