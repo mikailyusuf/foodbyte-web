@@ -13,6 +13,7 @@ export default function RotatingWord({ words, interval = 2200, className = "" }:
   const refs = useRef<(HTMLSpanElement | null)[]>([]);
 
   useEffect(() => {
+    // With reduced motion the first word simply stays.
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = window.setInterval(() => setIndex((i) => (i + 1) % words.length), interval);
     return () => window.clearInterval(id);
@@ -34,14 +35,22 @@ export default function RotatingWord({ words, interval = 2200, className = "" }:
       aria-hidden="true"
     >
       {words.map((word, i) => {
-        const state = i === index ? "is-current" : i === (index - 1 + words.length) % words.length ? "is-leaving" : "";
+        // Inline styles, so only the current word ever shows, even if the
+        // stylesheet is late or stale.
+        const state = i === index ? "current" : i === (index - 1 + words.length) % words.length ? "leaving" : "waiting";
         return (
           <span
             key={word}
             ref={(el) => {
               refs.current[i] = el;
             }}
-            className={`rotating-word col-start-1 row-start-1 w-max whitespace-nowrap ${state}`}
+            className="col-start-1 row-start-1 w-max whitespace-nowrap"
+            style={{
+              opacity: state === "current" ? 1 : 0,
+              transform: state === "current" ? "none" : state === "leaving" ? "translateY(-70%)" : "translateY(70%)",
+              filter: state === "current" ? "none" : "blur(8px)",
+              transition: "opacity .55s ease, transform .65s cubic-bezier(.2,.8,.2,1), filter .55s ease",
+            }}
           >
             {word}
           </span>

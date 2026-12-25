@@ -38,13 +38,13 @@ export default function Hero() {
       <div className="relative mx-auto mt-12 h-[25rem] max-w-5xl sm:h-[32rem] lg:h-[34rem]">
         <div aria-hidden="true" className="halo pointer-events-none absolute left-1/2 top-10 h-[26rem] w-[26rem] -translate-x-1/2 rounded-full sm:h-[34rem] sm:w-[34rem]" />
 
-        <div className="phone-in phone-in-left absolute bottom-[-9rem] left-1/2 w-[38%] max-w-[15rem] sm:bottom-[-11rem]">
+        <div className="phone-in phone-in-left absolute bottom-[-9rem] left-1/2 w-[38%] max-w-[15rem] sm:bottom-[-11rem]" style={{ transform: "translateX(-118%) translateY(-6%) rotate(-11deg)" }}>
           <Phone src="/app/vendor.webp" alt="A restaurant's page and menu in the Foodbyte app" className="float-y float-delay" />
         </div>
-        <div className="phone-in phone-in-right absolute bottom-[-9rem] left-1/2 w-[38%] max-w-[15rem] sm:bottom-[-11rem]">
+        <div className="phone-in phone-in-right absolute bottom-[-9rem] left-1/2 w-[38%] max-w-[15rem] sm:bottom-[-11rem]" style={{ transform: "translateX(18%) translateY(-6%) rotate(11deg)" }}>
           <Phone src="/app/dish.webp" alt="A dish in the Foodbyte app, with Add to cart and Order now" className="float-y" />
         </div>
-        <div className="phone-in phone-in-center absolute bottom-[-6rem] left-1/2 z-10 w-[46%] max-w-[17.5rem] sm:bottom-[-7rem]">
+        <div className="phone-in phone-in-center absolute bottom-[-6rem] left-1/2 z-10 w-[46%] max-w-[17.5rem] sm:bottom-[-7rem]" style={{ transform: "translateX(-50%)" }}>
           <Phone src="/app/home.webp" alt="The Foodbyte app home screen: nearby restaurants and grocery stores in Maiduguri" eager className="float-y float-delay-2" />
         </div>
 

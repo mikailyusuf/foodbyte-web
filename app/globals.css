@@ -189,16 +189,6 @@ a {
   animation: spin 12s linear infinite;
 }
 
-/* The changing word in the headline. */
-.rotating-word {
-  opacity: 0;
-  transform: translateY(70%);
-  filter: blur(8px);
-  transition: opacity .55s ease, transform .65s cubic-bezier(.2, .8, .2, 1), filter .55s ease;
-}
-.rotating-word.is-current { opacity: 1; transform: none; filter: none; }
-.rotating-word.is-leaving { opacity: 0; transform: translateY(-70%); filter: blur(8px); }
-
 /* Phones rise from below, then the side ones fan out. */
 @keyframes phone-center { from { opacity: 0; transform: translateX(-50%) translateY(140px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
 @keyframes phone-left { from { opacity: 0; transform: translateX(-50%) translateY(160px) rotate(0); } to { opacity: 1; transform: translateX(-118%) translateY(-6%) rotate(-11deg); } }
@@ -218,5 +208,4 @@ a {
   .phone-in-center { animation: none; transform: translateX(-50%); }
   .phone-in-left { animation: none; transform: translateX(-118%) translateY(-6%) rotate(-11deg); }
   .phone-in-right { animation: none; transform: translateX(18%) translateY(-6%) rotate(11deg); }
-  .rotating-word { transition: none; filter: none; }
 }
